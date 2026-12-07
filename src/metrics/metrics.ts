@@ -1,0 +1,533 @@
+import {
+  POS_LABELS,
+  POSITION_LABELS,
+  SENTENCE_TYPE_LABELS,
+} from '#/content/labels';
+import type { ClausePosition, SentenceType, Token } from '#/parser/types';
+import { SENTENCE_TYPES } from '#/parser/types';
+import { POS_CLASSES, posClassOf, type PosClass } from '#/render/nodes';
+
+import {
+  absolute,
+  type MetricScope,
+  type ScopedSentence,
+  type Span,
+} from './scope';
+import {
+  FILLER_HEADS_WITH_OF,
+  FILLER_WORDS,
+  NOMINALIZATION_EXCEPTIONS,
+  NOMINALIZATION_SUFFIX,
+  NON_MANNER_LY_WORDS,
+  REPETITION_STOP_LEMMAS,
+} from './wordlists';
+
+export const WORDS_PER_MINUTE = 238;
+const MTLD_THRESHOLD = 0.72;
+const MTLD_MIN_WORDS = 50;
+const MONOTONY_MIN_RUN = 3;
+const MONOTONY_MAX_SPREAD = 3;
+const REPEATED_MIN_COUNT = 3;
+const REPEATED_LIMIT = 8;
+
+export interface Highlight {
+  id: string;
+  spans: Span[];
+}
+
+export interface Stat {
+  label: string;
+  value: string;
+  hint?: string;
+  highlight?: Highlight;
+}
+
+export interface DistributionItem {
+  key: string;
+  label: string;
+  count: number;
+  share: number;
+  highlight?: Highlight;
+}
+
+export interface SentenceLength {
+  key: string;
+  words: number;
+  span: Span;
+}
+
+export interface MetricsReport {
+  basics: Stat[];
+  rhythm: Stat[];
+  sentenceLengths: SentenceLength[];
+  paragraphLengths: number[];
+  syntax: Stat[];
+  sentenceTypes: DistributionItem[];
+  placement: DistributionItem[];
+  openers: DistributionItem[];
+  diction: Stat[];
+  repeated: DistributionItem[];
+  partsOfSpeech: DistributionItem[];
+}
+
+type Opener =
+  | 'subject'
+  | 'adverbial'
+  | 'subordinate'
+  | 'nonfinite'
+  | 'conjunction'
+  | 'verb'
+  | 'other';
+
+const OPENER_LABELS: Record<Opener, string> = {
+  subject: 'Subject',
+  adverbial: 'Adverbial phrase',
+  subordinate: 'Subordinate clause',
+  nonfinite: 'Participle or infinitive',
+  conjunction: 'Conjunction',
+  verb: 'Verb',
+  other: 'Other',
+};
+
+function formatNumber(value: number, digits = 1): string {
+  return Number.isFinite(value)
+    ? value.toFixed(digits).replace(/\.0+$/, '')
+    : '—';
+}
+
+function percent(part: number, whole: number): string {
+  return whole === 0 ? '—' : `${formatNumber((100 * part) / whole)}%`;
+}
+
+function mean(values: number[]): number {
+  return values.length === 0
+    ? NaN
+    : values.reduce((sum, v) => sum + v, 0) / values.length;
+}
+
+function median(values: number[]): number {
+  if (values.length === 0) return NaN;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function standardDeviation(values: number[]): number {
+  const m = mean(values);
+  return Math.sqrt(mean(values.map((v) => (v - m) ** 2)));
+}
+
+function mtldPass(words: string[]): number {
+  let factors = 0;
+  let types = new Set<string>();
+  let count = 0;
+  for (const word of words) {
+    types.add(word);
+    count++;
+    if (types.size / count <= MTLD_THRESHOLD) {
+      factors++;
+      types = new Set();
+      count = 0;
+    }
+  }
+  if (count > 0) factors += (1 - types.size / count) / (1 - MTLD_THRESHOLD);
+  return factors < 1 ? words.length : words.length / factors;
+}
+
+/** Measure of Textual Lexical Diversity (McCarthy & Jarvis, 2010), averaged over both reading directions. */
+export function mtld(words: string[]): number {
+  if (words.length < MTLD_MIN_WORDS) return NaN;
+  return (mtldPass(words) + mtldPass([...words].reverse())) / 2;
+}
+
+function tokenSpan(s: ScopedSentence, token: Token): Span {
+  return absolute(s.paragraph, token);
+}
+
+function sentenceSpan(s: ScopedSentence): Span {
+  return absolute(s.paragraph, s.sentence);
+}
+
+function distribution<K extends string>(
+  prefix: string,
+  keys: readonly K[],
+  labels: Record<K, string>,
+  groups: Map<K, Span[]>,
+): DistributionItem[] {
+  const total = [...groups.values()].reduce(
+    (sum, spans) => sum + spans.length,
+    0,
+  );
+  return keys
+    .filter((key) => (groups.get(key)?.length ?? 0) > 0)
+    .map((key) => {
+      const spans = groups.get(key)!;
+      return {
+        key,
+        label: labels[key],
+        count: spans.length,
+        share: total === 0 ? 0 : spans.length / total,
+        highlight: { id: `${prefix}:${key}`, spans },
+      };
+    });
+}
+
+function group<K>(entries: Iterable<[K, Span]>): Map<K, Span[]> {
+  const groups = new Map<K, Span[]>();
+  for (const [key, span] of entries) {
+    const list = groups.get(key) ?? [];
+    list.push(span);
+    groups.set(key, list);
+  }
+  return groups;
+}
+
+function classifyOpener(s: ScopedSentence): { opener: Opener; span: Span } {
+  const { tokens, phrases, clauses } = s.sentence;
+  const first = tokens.findIndex((token) => token.pos !== 'PUNCT');
+  const token = tokens[first];
+  if (!token) return { opener: 'other', span: sentenceSpan(s) };
+
+  const clause = token.clause === undefined ? undefined : clauses[token.clause];
+  if (clause?.position === 'fronted' && clause.tokenStart === first) {
+    const opener = clause.type === 'nonfinite' ? 'nonfinite' : 'subordinate';
+    return { opener, span: absolute(s.paragraph, clause) };
+  }
+
+  const phrase = token.phrase === undefined ? undefined : phrases[token.phrase];
+  const span = phrase ? absolute(s.paragraph, phrase) : tokenSpan(s, token);
+  if (token.pos === 'CCONJ')
+    return { opener: 'conjunction', span: tokenSpan(s, token) };
+  if (phrase?.type === 'PP' || phrase?.type === 'AdvP' || token.pos === 'ADV') {
+    return { opener: 'adverbial', span };
+  }
+  if (phrase?.type === 'NP') return { opener: 'subject', span };
+  if (phrase?.type === 'VP') return { opener: 'verb', span };
+  return { opener: 'other', span };
+}
+
+function isMannerAdverb(token: Token): boolean {
+  const word = token.text.toLowerCase();
+  return (
+    token.pos === 'ADV' &&
+    word.length > 4 &&
+    word.endsWith('ly') &&
+    !NON_MANNER_LY_WORDS.has(word) &&
+    !FILLER_WORDS.has(word)
+  );
+}
+
+function isNominalization(token: Token): boolean {
+  const word = token.text.toLowerCase();
+  const singular = word.replace(/s$/, '');
+  return (
+    token.pos === 'NOUN' &&
+    word.length >= 7 &&
+    NOMINALIZATION_SUFFIX.test(word) &&
+    !NOMINALIZATION_EXCEPTIONS.has(word) &&
+    !NOMINALIZATION_EXCEPTIONS.has(singular)
+  );
+}
+
+function fillerSpans(s: ScopedSentence): Span[] {
+  const spans: Span[] = [];
+  const { tokens } = s.sentence;
+  tokens.forEach((token, k) => {
+    const word = token.text.toLowerCase();
+    const next = tokens[k + 1];
+    if (FILLER_HEADS_WITH_OF.has(word) && next?.text.toLowerCase() === 'of') {
+      spans.push({ ...tokenSpan(s, token), end: tokenSpan(s, next).end });
+    } else if (
+      FILLER_WORDS.has(word) &&
+      (word !== 'pretty' || token.pos === 'ADV')
+    ) {
+      spans.push(tokenSpan(s, token));
+    }
+  });
+  return spans;
+}
+
+function monotonousRuns(lengths: SentenceLength[]): Span[] {
+  const runs: Span[] = [];
+  let start = 0;
+  const flush = (end: number) => {
+    if (end - start >= MONOTONY_MIN_RUN) {
+      runs.push({
+        start: lengths[start].span.start,
+        end: lengths[end - 1].span.end,
+      });
+    }
+  };
+  for (let i = 1; i <= lengths.length; i++) {
+    const window = lengths.slice(start, i + 1).map((l) => l.words);
+    if (
+      i === lengths.length ||
+      Math.max(...window) - Math.min(...window) > MONOTONY_MAX_SPREAD
+    ) {
+      flush(i);
+      start = i;
+    }
+  }
+  return runs;
+}
+
+export function computeMetrics(scope: MetricScope): MetricsReport {
+  const { sentences, paragraphs } = scope;
+  const words = sentences.flatMap((s) =>
+    s.words.map((token) => ({ s, token })),
+  );
+  const wordCount = words.length;
+  const sentenceCount = sentences.length;
+  const per100 = (count: number) =>
+    wordCount === 0 ? '—' : formatNumber((100 * count) / wordCount);
+
+  const sentenceLengths: SentenceLength[] = sentences.map((s) => ({
+    key: s.key,
+    words: s.words.length,
+    span: sentenceSpan(s),
+  }));
+  const lengths = sentenceLengths.map((l) => l.words);
+  const shortest = sentenceLengths.reduce<SentenceLength | null>(
+    (best, l) => (!best || l.words < best.words ? l : best),
+    null,
+  );
+  const longest = sentenceLengths.reduce<SentenceLength | null>(
+    (best, l) => (!best || l.words > best.words ? l : best),
+    null,
+  );
+  const runs = monotonousRuns(sentenceLengths);
+
+  const characters = sentences.reduce(
+    (sum, s) => sum + s.sentence.tokens.reduce((n, t) => n + t.text.length, 0),
+    0,
+  );
+  const minutes = wordCount / WORDS_PER_MINUTE;
+
+  const basics: Stat[] = [
+    { label: 'Words', value: String(wordCount) },
+    { label: 'Sentences', value: String(sentenceCount) },
+    { label: 'Paragraphs', value: String(paragraphs.length) },
+    {
+      label: 'Characters',
+      value: String(characters),
+      hint: 'Excluding spaces',
+    },
+    {
+      label: 'Reading time',
+      value:
+        wordCount === 0
+          ? '—'
+          : minutes < 1
+            ? '< 1 min'
+            : `${Math.round(minutes)} min`,
+      hint: `At ${WORDS_PER_MINUTE} words per minute`,
+    },
+  ];
+
+  const rhythm: Stat[] = [
+    {
+      label: 'Mean sentence length',
+      value: formatNumber(mean(lengths)),
+      hint: 'Words per sentence',
+    },
+    { label: 'Median sentence length', value: formatNumber(median(lengths)) },
+    {
+      label: 'Length variation',
+      value: formatNumber(standardDeviation(lengths)),
+      hint: 'Standard deviation of sentence length in words; higher means more varied rhythm',
+    },
+    {
+      label: 'Shortest sentence',
+      value: shortest ? String(shortest.words) : '—',
+      highlight: shortest
+        ? { id: 'rhythm:shortest', spans: [shortest.span] }
+        : undefined,
+    },
+    {
+      label: 'Longest sentence',
+      value: longest ? String(longest.words) : '—',
+      highlight: longest
+        ? { id: 'rhythm:longest', spans: [longest.span] }
+        : undefined,
+    },
+    {
+      label: 'Monotonous runs',
+      value: String(runs.length),
+      hint: `Stretches of ${MONOTONY_MIN_RUN}+ consecutive sentences whose lengths differ by at most ${MONOTONY_MAX_SPREAD} words`,
+      highlight: { id: 'rhythm:runs', spans: runs },
+    },
+  ];
+
+  const typeGroups = group<SentenceType>(
+    sentences.map((s) => [s.sentence.type, sentenceSpan(s)]),
+  );
+
+  const subordinate = sentences.flatMap((s) =>
+    s.sentence.clauses
+      .filter(
+        (c) => (c.type === 'adverbial' || c.type === 'nonfinite') && c.position,
+      )
+      .map((c): [ClausePosition, Span] => [
+        c.position!,
+        absolute(s.paragraph, c),
+      ]),
+  );
+  const placementGroups = group<ClausePosition>(subordinate);
+
+  const openerGroups = group<Opener>(
+    sentences.map((s) => {
+      const { opener, span } = classifyOpener(s);
+      return [opener, span];
+    }),
+  );
+
+  const passiveSpans = sentences.flatMap((s) =>
+    s.sentence.phrases
+      .filter((p) => p.passive)
+      .map((p) => absolute(s.paragraph, p)),
+  );
+  const passiveSentences = sentences.filter((s) =>
+    s.sentence.phrases.some((p) => p.passive),
+  ).length;
+  const clauseCount = sentences.reduce(
+    (sum, s) => sum + s.sentence.clauses.length,
+    0,
+  );
+  const dependentClauses = sentences.flatMap((s) =>
+    s.sentence.clauses
+      .filter((c) => c.type !== 'independent')
+      .map((c) => absolute(s.paragraph, c)),
+  );
+
+  const syntax: Stat[] = [
+    {
+      label: 'Clauses per sentence',
+      value:
+        sentenceCount === 0 ? '—' : formatNumber(clauseCount / sentenceCount),
+    },
+    {
+      label: 'Dependent clauses',
+      value: String(dependentClauses.length),
+      hint: 'Adverbial, relative, complement, and nonfinite clauses',
+      highlight: { id: 'syntax:dependent', spans: dependentClauses },
+    },
+    {
+      label: 'Passive voice',
+      value: percent(passiveSentences, sentenceCount),
+      hint: `${passiveSpans.length} passive verb phrases; share of sentences containing one`,
+      highlight: { id: 'syntax:passive', spans: passiveSpans },
+    },
+  ];
+
+  const lyAdverbs = words
+    .filter(({ token }) => isMannerAdverb(token))
+    .map(({ s, token }) => tokenSpan(s, token));
+  const fillers = sentences.flatMap(fillerSpans);
+  const nominalizations = words
+    .filter(({ token }) => isNominalization(token))
+    .map(({ s, token }) => tokenSpan(s, token));
+  const letters = words.reduce(
+    (sum, { token }) => sum + token.text.replace(/[^\p{L}]/gu, '').length,
+    0,
+  );
+  const diversity = mtld(words.map(({ token }) => token.text.toLowerCase()));
+
+  const diction: Stat[] = [
+    {
+      label: 'Average word length',
+      value: wordCount === 0 ? '—' : formatNumber(letters / wordCount),
+      hint: 'Letters per word',
+    },
+    {
+      label: 'Lexical diversity',
+      value: formatNumber(diversity, 0),
+      hint: `MTLD; higher means a more varied vocabulary. Needs at least ${MTLD_MIN_WORDS} words.`,
+    },
+    {
+      label: '-ly adverbs',
+      value: String(lyAdverbs.length),
+      hint: `${per100(lyAdverbs.length)} per 100 words`,
+      highlight: { id: 'diction:ly', spans: lyAdverbs },
+    },
+    {
+      label: 'Filler and hedge words',
+      value: String(fillers.length),
+      hint: `${per100(fillers.length)} per 100 words`,
+      highlight: { id: 'diction:filler', spans: fillers },
+    },
+    {
+      label: 'Nominalizations',
+      value: String(nominalizations.length),
+      hint: `${per100(nominalizations.length)} per 100 words; nouns formed from verbs or adjectives`,
+      highlight: { id: 'diction:nominalizations', spans: nominalizations },
+    },
+  ];
+
+  const lemmaGroups = group<string>(
+    words
+      .filter(({ token }) => {
+        const lemma = token.lemma.toLowerCase();
+        return (
+          ['NOUN', 'VERB', 'ADJ', 'ADV'].includes(token.pos) &&
+          lemma.length >= 3 &&
+          !REPETITION_STOP_LEMMAS.has(lemma)
+        );
+      })
+      .map(({ s, token }) => [token.lemma.toLowerCase(), tokenSpan(s, token)]),
+  );
+  const repeatedKeys = [...lemmaGroups.entries()]
+    .filter(([, spans]) => spans.length >= REPEATED_MIN_COUNT)
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .slice(0, REPEATED_LIMIT)
+    .map(([lemma]) => lemma);
+  const repeated = repeatedKeys.map((lemma) => {
+    const spans = lemmaGroups.get(lemma)!;
+    return {
+      key: lemma,
+      label: lemma,
+      count: spans.length,
+      share: wordCount === 0 ? 0 : spans.length / wordCount,
+      highlight: { id: `repeated:${lemma}`, spans },
+    };
+  });
+
+  const posGroups = group<PosClass>(
+    words.map(({ s, token }) => [posClassOf(token.pos), tokenSpan(s, token)]),
+  );
+
+  return {
+    basics,
+    rhythm,
+    sentenceLengths,
+    paragraphLengths: paragraphs.map((group) =>
+      group.reduce((sum, s) => sum + s.words.length, 0),
+    ),
+    syntax,
+    sentenceTypes: distribution(
+      'type',
+      SENTENCE_TYPES,
+      SENTENCE_TYPE_LABELS,
+      typeGroups,
+    ),
+    placement: distribution(
+      'placement',
+      ['fronted', 'medial', 'trailing'],
+      POSITION_LABELS,
+      placementGroups,
+    ),
+    openers: distribution(
+      'opener',
+      Object.keys(OPENER_LABELS) as Opener[],
+      OPENER_LABELS,
+      openerGroups,
+    ),
+    diction,
+    repeated,
+    partsOfSpeech: distribution(
+      'pos',
+      POS_CLASSES.filter((c) => c !== 'punct'),
+      POS_LABELS,
+      posGroups,
+    ),
+  };
+}

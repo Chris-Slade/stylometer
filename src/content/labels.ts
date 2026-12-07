@@ -1,4 +1,10 @@
-import type { ClauseType, FunctionRole, PhraseType } from '#/parser/types';
+import type {
+  ClausePosition,
+  ClauseType,
+  FunctionRole,
+  PhraseType,
+  SentenceType,
+} from '#/parser/types';
 import type { PosClass } from '#/render/nodes';
 import type { FontChoice, View, Measure, Redaction } from '#/state/settings';
 
@@ -26,6 +32,20 @@ export const CLAUSE_DESCRIPTIONS: Record<ClauseType, string> = {
   complement: 'Clause that completes a verb, as in “said that…”',
   nonfinite:
     'Participial or infinitive clause, as in “Running late,” or “to finish it”',
+};
+
+export const POSITION_LABELS: Record<ClausePosition, string> = {
+  fronted: 'Fronted',
+  medial: 'Medial',
+  trailing: 'Trailing',
+};
+
+export const SENTENCE_TYPE_LABELS: Record<SentenceType, string> = {
+  simple: 'Simple',
+  compound: 'Compound',
+  complex: 'Complex',
+  'compound-complex': 'Compound-complex',
+  fragment: 'Fragment',
 };
 
 export const POS_LABELS: Record<PosClass, string> = {
