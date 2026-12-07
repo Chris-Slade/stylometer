@@ -9,11 +9,13 @@ import {
   proseTypography,
 } from '#/render/styles';
 import { useHighlightStyles } from '#/render/useHighlightStyles';
+import { useLinkStyles } from '#/render/useLinkStyles';
 import { useAppState } from '#/state/AppState';
 
 export function Editor() {
   const { text, setText, live, settings, setSelection } = useAppState();
   const highlightSx = useHighlightStyles(live);
+  const linkSx = useLinkStyles(live, false);
 
   const onChange = (event: ChangeEvent<HTMLTextAreaElement>) =>
     setText(event.target.value);
@@ -29,7 +31,7 @@ export function Editor() {
     <Box sx={[proseTypography(settings), proseColumn(settings)]}>
       <Box
         aria-hidden
-        sx={[{ color: 'transparent', userSelect: 'none' }, highlightSx]}
+        sx={[{ color: 'transparent', userSelect: 'none' }, highlightSx, linkSx]}
       >
         <StructuredText doc={live} />
       </Box>

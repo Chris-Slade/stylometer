@@ -18,6 +18,12 @@ export interface TextRange {
   end: number;
 }
 
+/** The token under the pointer in the structure view, and the phrase containing it. */
+export interface HoverTarget {
+  tokenKey: string;
+  phraseId?: string;
+}
+
 interface AppState {
   text: string;
   setText: (text: string) => void;
@@ -29,6 +35,8 @@ interface AppState {
   setSelection: (selection: TextRange) => void;
   highlight: Highlight | null;
   toggleHighlight: (highlight: Highlight) => void;
+  hover: HoverTarget | null;
+  setHover: (hover: HoverTarget | null) => void;
   metricsOpen: boolean;
   setMetricsOpen: (open: boolean) => void;
 }
@@ -40,6 +48,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [selection, setSelection] = useState<TextRange>({ start: 0, end: 0 });
   const [highlight, setHighlight] = useState<Highlight | null>(null);
+  const [hover, setHover] = useState<HoverTarget | null>(null);
   const [metricsOpen, setMetricsOpen] = useState(true);
   const { live, settled } = useParsedDocument(text);
 
@@ -65,6 +74,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setSelection,
       highlight,
       toggleHighlight,
+      hover,
+      setHover,
       metricsOpen,
       setMetricsOpen,
     }),
@@ -77,6 +88,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       selection,
       highlight,
       toggleHighlight,
+      hover,
       metricsOpen,
     ],
   );

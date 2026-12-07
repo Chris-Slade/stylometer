@@ -70,6 +70,14 @@ export const ROLE_LABELS: Record<FunctionRole, string> = {
   preposition: 'Prepositions',
 };
 
+export const ROLE_NAMES: Record<FunctionRole, string> = {
+  punctuation: 'Punctuation',
+  coordinator: 'Coordinating conjunction',
+  subordinator: 'Subordinating conjunction',
+  relativizer: 'Relative pronoun',
+  preposition: 'Preposition',
+};
+
 export const VIEW_LABELS: Record<View, string> = {
   combined: 'Combined',
   clauses: 'Clauses',
