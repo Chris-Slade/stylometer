@@ -1,10 +1,9 @@
-import tailwindcss from '@tailwindcss/vite';
-import { devtools } from '@tanstack/devtools-vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
-const config = defineConfig({
+export default defineConfig({
+  base: process.env.BASE_PATH ?? '/',
   fmt: {
     arrowParens: 'always',
     printWidth: 80,
@@ -20,13 +19,15 @@ const config = defineConfig({
     rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
     options: { typeAware: true, typeCheck: true },
   },
+  test: {
+    include: ['src/**/*.test.ts'],
+  },
   resolve: { tsconfigPaths: true },
+  worker: { format: 'es' },
   plugins: lazyPlugins(() => [
-    devtools(),
-    tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      spa: { enabled: true, prerender: { outputPath: '/index.html' } },
+    }),
     viteReact(),
   ]),
 });
-
-export default config;
