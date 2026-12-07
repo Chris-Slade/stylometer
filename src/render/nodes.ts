@@ -123,16 +123,16 @@ export function paragraphNodes(paragraph: DocParagraph): RenderNode[] {
     sentence.tokens.forEach((token, k) => {
       const previous = sentence.tokens[k - 1];
       if (previous && token.start > previous.end) {
-        children.push(
-          gapNode(
-            index,
-            s,
-            sentence,
-            previous,
-            token,
-            text.slice(previous.end, token.start),
-          ),
+        const gap = gapNode(
+          index,
+          s,
+          sentence,
+          previous,
+          token,
+          text.slice(previous.end, token.start),
         );
+        gap.attrs['data-gt'] = tokenKey(index, s, k);
+        children.push(gap);
       }
       children.push(tokenNode(index, s, sentence, k));
     });

@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 
 import { Editor } from './Editor';
 import { Legend } from './Legend';
+import { MetricsPanel } from './MetricsPanel';
 import { Pane } from './Pane';
 import { StructureView } from './StructureView';
 import { Toolbar } from './Toolbar';
@@ -43,6 +44,7 @@ export function Workspace() {
           <StructureView />
         </Pane>
       </Box>
+      <MetricsPanel />
     </Box>
   );
 }

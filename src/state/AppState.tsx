@@ -1,7 +1,15 @@
-import { createContext, use, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  use,
+  useCallback,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import type { DocModel } from '#/document/model';
 import { useParsedDocument } from '#/document/useParsedDocument';
+import type { Highlight } from '#/metrics/metrics';
 
 import { DEFAULT_SETTINGS, type ViewSettings } from './settings';
 
@@ -19,15 +27,30 @@ interface AppState {
   updateSettings: (patch: Partial<ViewSettings>) => void;
   selection: TextRange;
   setSelection: (selection: TextRange) => void;
+  highlight: Highlight | null;
+  toggleHighlight: (highlight: Highlight) => void;
+  metricsOpen: boolean;
+  setMetricsOpen: (open: boolean) => void;
 }
 
 const AppStateContext = createContext<AppState | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [text, setText] = useState('');
+  const [text, setTextState] = useState('');
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [selection, setSelection] = useState<TextRange>({ start: 0, end: 0 });
+  const [highlight, setHighlight] = useState<Highlight | null>(null);
+  const [metricsOpen, setMetricsOpen] = useState(true);
   const { live, settled } = useParsedDocument(text);
+
+  const setText = useCallback((next: string) => {
+    setTextState(next);
+    setHighlight(null);
+  }, []);
+
+  const toggleHighlight = useCallback((next: Highlight) => {
+    setHighlight((current) => (current?.id === next.id ? null : next));
+  }, []);
 
   const value = useMemo<AppState>(
     () => ({
@@ -40,8 +63,22 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         setSettings((current) => ({ ...current, ...patch })),
       selection,
       setSelection,
+      highlight,
+      toggleHighlight,
+      metricsOpen,
+      setMetricsOpen,
     }),
-    [text, live, settled, settings, selection],
+    [
+      text,
+      setText,
+      live,
+      settled,
+      settings,
+      selection,
+      highlight,
+      toggleHighlight,
+      metricsOpen,
+    ],
   );
 
   return <AppStateContext value={value}>{children}</AppStateContext>;
