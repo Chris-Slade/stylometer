@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { SAMPLE_TEXT } from '#/content/sample';
+
 import { ruleParser } from './ruleParser';
 import type { Sentence } from './types';
 
@@ -123,6 +125,41 @@ describe('clauses', () => {
     });
   });
 
+  it('closes clauses nested inside a fronted clause before the main clause', () => {
+    expect(
+      clausesOf('Because the man who lived here left, she cried.'),
+    ).toEqual([
+      {
+        type: 'adverbial',
+        position: 'fronted',
+        text: 'Because the man who lived here left,',
+      },
+      { type: 'relative', position: 'medial', text: 'who lived here' },
+      { type: 'independent', position: undefined, text: 'she cried.' },
+    ]);
+  });
+
+  it('closes a clause still open inside a fronted clause at the comma', () => {
+    expect(clausesOf('Because he said that she left, I cried.')).toEqual([
+      {
+        type: 'adverbial',
+        position: 'fronted',
+        text: 'Because he said that she left,',
+      },
+      { type: 'complement', position: 'trailing', text: 'that she left' },
+      { type: 'independent', position: undefined, text: 'I cried.' },
+    ]);
+    expect(clausesOf('When she wanted to leave, he cried.')).toEqual([
+      {
+        type: 'adverbial',
+        position: 'fronted',
+        text: 'When she wanted to leave,',
+      },
+      { type: 'nonfinite', position: 'trailing', text: 'to leave' },
+      { type: 'independent', position: undefined, text: 'he cried.' },
+    ]);
+  });
+
   it('finds relative clauses introduced by a preposition', () => {
     expect(clausesOf('The house in which she lived burned.')).toContainEqual({
       type: 'relative',
@@ -182,7 +219,9 @@ describe('invariants', () => {
     'To be fair, none of them knew what it said or why it had taken so long to come.',
     'Exhausted by the waiting, she laughed — a short, dry sound that surprised everyone.',
   ].join(' ');
-  const { sentences } = ruleParser.parseParagraph(passage);
+  const sentences = [passage, ...SAMPLE_TEXT.split('\n')].flatMap(
+    (paragraph) => ruleParser.parseParagraph(paragraph).sentences,
+  );
 
   it('assigns every token to exactly one clause', () => {
     for (const sentence of sentences) {
@@ -199,6 +238,22 @@ describe('invariants', () => {
         expect(phrase.tokenEnd).toBeGreaterThan(phrase.tokenStart);
         previousEnd = phrase.tokenEnd;
       }
+    }
+  });
+
+  it('never makes a clause its own ancestor', () => {
+    for (const sentence of sentences) {
+      sentence.clauses.forEach((_, index) => {
+        const seen = new Set<number>();
+        for (
+          let c: number | undefined = index;
+          c !== undefined;
+          c = sentence.clauses[c].parent
+        ) {
+          expect(seen.has(c)).toBe(false);
+          seen.add(c);
+        }
+      });
     }
   });
 

@@ -277,7 +277,7 @@ class ClauseBuilder {
   }
 
   open(type: ClauseType, at: number): OpenClause {
-    const parent = this.top?.index;
+    const parent = type === 'independent' ? undefined : this.top?.index;
     this.clauses.push({
       type,
       tokenStart: at,
@@ -346,6 +346,7 @@ export function detectClauses(tokens: Token[], phrases: Phrase[]): Clause[] {
         if (b.root) {
           b.close(i);
         } else {
+          while (b.stack.length > 1) b.close(i);
           b.close(i + 1);
           b.openRoot(i + 1);
           continue;
@@ -427,6 +428,23 @@ export function detectClauses(tokens: Token[], phrases: Phrase[]): Clause[] {
   return finalize(tokens, b.clauses);
 }
 
+/** Yields the indices of a clause's ancestors, nearest first, stopping if the chain loops. */
+function* ancestors(
+  clauses: readonly Clause[],
+  index: number,
+): Generator<number> {
+  const seen = new Set([index]);
+  for (
+    let parent = clauses[index].parent;
+    parent !== undefined;
+    parent = clauses[parent].parent
+  ) {
+    if (seen.has(parent)) return;
+    seen.add(parent);
+    yield parent;
+  }
+}
+
 function finalize(tokens: Token[], clauses: Clause[]): Clause[] {
   const kept = clauses.filter((clause) => clause.tokenEnd > clause.tokenStart);
   const remap = new Map(
@@ -440,13 +458,10 @@ function finalize(tokens: Token[], clauses: Clause[]): Clause[] {
     clause.end = tokens[clause.tokenEnd - 1].end;
   }
 
-  const depth = (index: number): number => {
-    const parent = kept[index].parent;
-    return parent === undefined ? 0 : depth(parent) + 1;
-  };
+  const depths = kept.map((_, index) => [...ancestors(kept, index)].length);
   const shallowFirst = kept
     .map((_, index) => index)
-    .sort((a, b) => depth(a) - depth(b) || a - b);
+    .sort((a, b) => depths[a] - depths[b] || a - b);
   for (const token of tokens) delete token.clause;
   for (const index of shallowFirst) {
     const clause = kept[index];
