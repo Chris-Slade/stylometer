@@ -72,19 +72,19 @@ export function structureStyles(
     if (mergeGaps) styles[`& [data-g]${selector}`] = { '--bar': color };
   };
 
-  if (settings.lens === 'combined' || settings.lens === 'phrases') {
+  if (settings.view === 'combined' || settings.view === 'phrases') {
     for (const type of PHRASE_TYPES)
       fill(`[data-ph="${type}"]`, s.phrase[type]);
   }
-  if (settings.lens === 'clauses') {
+  if (settings.view === 'clauses') {
     for (const type of CLAUSE_TYPES)
       fill(`[data-cl="${type}"]`, s.clauseFill[type]);
   }
-  if (settings.lens === 'pos') {
+  if (settings.view === 'pos') {
     for (const type of POS_CLASSES)
       styles[`& [data-t][data-pos="${type}"]`] = { '--bar': s.pos[type] };
   }
-  if (settings.lens === 'combined') {
+  if (settings.view === 'combined') {
     for (const type of CLAUSE_TYPES) {
       styles[`& [data-t][data-cl="${type}"], & [data-g][data-cl="${type}"]`] = {
         '--band': s.clauseBand[type],

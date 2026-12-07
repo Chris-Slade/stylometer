@@ -1,8 +1,10 @@
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 
 import { Editor } from './Editor';
+import { Legend } from './Legend';
 import { Pane } from './Pane';
 import { StructureView } from './StructureView';
+import { Toolbar } from './Toolbar';
 import { useScrollSync } from './useScrollSync';
 
 export function Workspace() {
@@ -18,23 +20,7 @@ export function Workspace() {
         color: 'text.primary',
       }}
     >
-      <Box
-        component="header"
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 2,
-          height: 48,
-          flexShrink: 0,
-          px: 2,
-          borderBottom: 1,
-          borderColor: 'divider',
-        }}
-      >
-        <Typography component="h1" sx={{ fontWeight: 600, fontSize: '1rem' }}>
-          Stylometer
-        </Typography>
-      </Box>
+      <Toolbar />
       <Box
         component="main"
         sx={{
@@ -49,6 +35,7 @@ export function Workspace() {
         </Pane>
         <Pane
           title="Structure"
+          headerContent={<Legend />}
           scrollRef={right}
           onScroll={onRightScroll}
           divided

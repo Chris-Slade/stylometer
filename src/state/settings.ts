@@ -1,12 +1,12 @@
 import { FUNCTION_ROLES, type FunctionRole } from '#/parser/types';
 
-export type Lens = 'combined' | 'clauses' | 'phrases' | 'pos';
+export type View = 'combined' | 'clauses' | 'phrases' | 'pos';
 export type Redaction = 'words' | 'phrases';
 export type FontChoice = 'serif' | 'sans' | 'mono';
 export type Measure = 'fill' | 80 | 70 | 60;
 
 export interface ViewSettings {
-  lens: Lens;
+  view: View;
   redaction: Redaction;
   visibleRoles: readonly FunctionRole[];
   font: FontChoice;
@@ -14,7 +14,7 @@ export interface ViewSettings {
 }
 
 export const DEFAULT_SETTINGS: ViewSettings = {
-  lens: 'combined',
+  view: 'combined',
   redaction: 'words',
   visibleRoles: FUNCTION_ROLES,
   font: 'serif',
