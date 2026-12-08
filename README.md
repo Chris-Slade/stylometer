@@ -18,6 +18,21 @@ Individual words or phrases are covered up, allowing you to scan the structure o
 
 In addition to the structural view, a toggleable lower third displays various stylometrics. These range from basic statistics (word, sentence, paragraph, and character counts) to more complex stylistic metrics such as [MTLD](https://www.proquest.com/openview/860b2901fa90c6e68e46cd9111bd2d1c) and nominalizations per 100 words, plus measurements of a few commonly critiqued writing habits (filler/hedge words, "-ly" adverbs, and the like).
 
+## Design Goals
+
+- Present a clean, readable, comfortable view of text. Use variable web fonts with serif, sans serif, and monospace variants to minimize changes to letterforms when switching the font family.
+- Provide options instead of a one-size-fits-all solution. If it can be a setting, it's a setting.
+- Keep the metrics simple and intuitive. Prose quality is a complex and multidimensional thing. The goal is to reveal your habits at a glance: "I start a lot of sentences with conjunctions"; "I use too many hedge words."
+- Work entirely in the browser as a static site.
+
+## Design Anti-Goals
+
+Here are a few things Stylometer is **not**:
+
+- A WYSIWYG editor
+- A grammar checker (unless your grammar breaks the parser; that's on you)
+- A site that steals your work
+
 ## Architecture
 
 Static React app using [TanStack Start](https://tanstack.com/start) in SPA mode, [MUI](https://mui.com/material-ui/), and [Zustand](https://zustand.docs.pmnd.rs/). All data processing is performed client side and never leaves the browser.
