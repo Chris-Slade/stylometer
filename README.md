@@ -1,5 +1,7 @@
 # Stylometer
 
+Live URL: <https://chris-slade.github.io/stylometer/>
+
 ![Stylometer screenshot](./screenshots/screenshot.png)
 
 ## Overview
