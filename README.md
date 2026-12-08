@@ -16,7 +16,7 @@ The core idea behind Stylometer is to present a simplified view of the structure
 
 Individual words or phrases are covered up, allowing you to scan the structure of the text to spot common grammatical patterns without respect to the contents of the words themselves. Think of it as a syntax-highlighting minimap for your prose.
 
-In addition to the structural view, a toggleable lower third displays various stylometrics. These range from basic statistics (word, sentence, paragraph, and character counts) to more complex stylistic metrics such as [MTLD](https://www.proquest.com/openview/860b2901fa90c6e68e46cd9111bd2d1c), nominalizations per 100 words, plus measurements of a few commonly critiqued writing habits (filler/hedge words, "-ly" adverbs, and the like).
+In addition to the structural view, a toggleable lower third displays various stylometrics. These range from basic statistics (word, sentence, paragraph, and character counts) to more complex stylistic metrics such as [MTLD](https://www.proquest.com/openview/860b2901fa90c6e68e46cd9111bd2d1c) and nominalizations per 100 words, plus measurements of a few commonly critiqued writing habits (filler/hedge words, "-ly" adverbs, and the like).
 
 ## Architecture
 
