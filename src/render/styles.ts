@@ -43,6 +43,7 @@ export function proseColumn(settings: ViewSettings): CSSObject {
 }
 
 const SPANS = '& [data-t], & [data-g], & [data-w]';
+const BAR_INSET = '0.15em';
 
 /**
  * Paints redaction bars and clause bands with background images only, so the styling never
@@ -57,11 +58,14 @@ export function structureStyles(
     [SPANS]: {
       '--bar': 'transparent',
       '--band': 'transparent',
+      '--inset-start': '0px',
+      '--inset-end': '0px',
       backgroundImage:
         'linear-gradient(var(--bar), var(--bar)), linear-gradient(var(--band), var(--band))',
       backgroundRepeat: 'no-repeat',
-      backgroundSize: '100% 0.74em, 100% 0.15em',
-      backgroundPosition: '0 38%, 0 100%',
+      backgroundSize:
+        'calc(100% - var(--inset-start) - var(--inset-end)) 0.74em, 100% 0.15em',
+      backgroundPosition: 'var(--inset-start) 38%, 0 100%',
     },
     '& [data-t], & [data-w]': { color: 'transparent', '--bar': s.neutral },
   };
@@ -93,10 +97,10 @@ export function structureStyles(
   }
 
   for (const role of settings.visibleRoles) {
-    styles[`& [data-t][data-role="${role}"]`] = {
-      color: s.functionText,
-      '--bar': 'transparent',
-    };
+    const visible = `[data-t][data-role="${role}"]`;
+    styles[`& ${visible}`] = { color: s.functionText, '--bar': 'transparent' };
+    styles[`& ${visible} + *`] = { '--inset-start': BAR_INSET };
+    styles[`& *:has(+ ${visible})`] = { '--inset-end': BAR_INSET };
   }
   return styles;
 }
