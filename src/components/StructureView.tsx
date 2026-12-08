@@ -17,7 +17,7 @@ function hoverTargetOf(element: HTMLElement): HoverTarget | null {
 }
 
 export function StructureView() {
-  const text = useAppStore((state) => state.text);
+  const empty = useAppStore((state) => state.text.trim() === '');
   const settled = useAppStore((state) => state.settled);
   const settings = useAppStore((state) => state.settings);
   const hover = useAppStore((state) => state.hover);
@@ -60,7 +60,7 @@ export function StructureView() {
     >
       <StructuredText doc={settled} />
       <HoverCard anchor={anchor} />
-      {text.trim() === '' && (
+      {empty && (
         <Box
           sx={{
             position: 'absolute',

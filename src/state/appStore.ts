@@ -6,6 +6,8 @@ import type { Highlight } from '#/metrics/metrics';
 
 import { DEFAULT_SETTINGS, type ViewSettings } from './settings';
 
+const PARSE_DELAY_MS = 300;
+
 export interface TextRange {
   start: number;
   end: number;
@@ -46,6 +48,12 @@ export const useAppStore = create<AppState>()((set, get) => {
     set(documents(parser.assemble(get().text))),
   );
 
+  let parseTimer: ReturnType<typeof setTimeout> | undefined;
+  const scheduleParse = () => {
+    clearTimeout(parseTimer);
+    parseTimer = setTimeout(() => parser.request(get().text), PARSE_DELAY_MS);
+  };
+
   const empty = parser.assemble('');
 
   return {
@@ -58,7 +66,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     hover: null,
     metricsOpen: true,
     setText: (text) => {
-      parser.request(text);
+      scheduleParse();
       set({ text, highlight: null, ...documents(parser.assemble(text)) });
     },
     updateSettings: (patch) =>

@@ -238,7 +238,7 @@ function LengthChart({
 
 export function MetricsPanel() {
   const settled = useAppStore((state) => state.settled);
-  const live = useAppStore((state) => state.live);
+  const analyzing = useAppStore((state) => !state.live.complete);
   const selection = useAppStore((state) => state.selection);
   const metricsOpen = useAppStore((state) => state.metricsOpen);
   const setMetricsOpen = useAppStore((state) => state.setMetricsOpen);
@@ -291,7 +291,7 @@ export function MetricsPanel() {
         </Typography>
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {scopeLabel}
-          {live.complete ? '' : ' · analyzing…'}
+          {analyzing ? ' · analyzing…' : ''}
         </Typography>
         <Box sx={{ flex: 1 }} />
         <IconButton
