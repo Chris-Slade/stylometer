@@ -162,34 +162,20 @@ function distribution<K extends string>(
   prefix: string,
   keys: readonly K[],
   labels: Record<K, string>,
-  groups: Map<K, Span[]>,
+  entries: [K, Span][],
 ): DistributionItem[] {
-  const total = [...groups.values()].reduce(
-    (sum, spans) => sum + spans.length,
-    0,
-  );
-  return keys
-    .filter((key) => (groups.get(key)?.length ?? 0) > 0)
-    .map((key) => {
-      const spans = groups.get(key)!;
-      return {
-        key,
-        label: labels[key],
-        count: spans.length,
-        share: total === 0 ? 0 : spans.length / total,
-        highlight: { id: `${prefix}:${key}`, spans },
-      };
-    });
-}
-
-function group<K>(entries: Iterable<[K, Span]>): Map<K, Span[]> {
-  const groups = new Map<K, Span[]>();
-  for (const [key, span] of entries) {
-    const list = groups.get(key) ?? [];
-    list.push(span);
-    groups.set(key, list);
-  }
-  return groups;
+  const groups = Object.groupBy(entries, ([key]) => key);
+  return keys.flatMap((key) => {
+    const spans = groups[key]?.map(([, span]) => span);
+    if (!spans) return [];
+    return {
+      key,
+      label: labels[key],
+      count: spans.length,
+      share: spans.length / entries.length,
+      highlight: { id: `${prefix}:${key}`, spans },
+    };
+  });
 }
 
 function classifyOpener(s: ScopedSentence): { opener: Opener; span: Span } {
@@ -276,13 +262,15 @@ export function histogram(
   const max = Math.max(...values);
   const width = binWidth(max - min + 1);
   const first = Math.floor(min / width) * width;
+  const groups = Object.groupBy(items, (item) =>
+    Math.floor((item.words - first) / width),
+  );
   const bins: HistogramBin[] = [];
-  for (let low = first; low <= max; low += width) {
+  for (let index = 0; first + index * width <= max; index++) {
+    const low = first + index * width;
     const high = low + width - 1;
     const key = width === 1 ? String(low) : `${low}-${high}`;
-    const spans = items
-      .filter((item) => item.words >= low && item.words <= high)
-      .map((item) => item.span);
+    const spans = groups[index]?.map((item) => item.span) ?? [];
     bins.push({
       key,
       label: width === 1 ? key : `${low}–${high}`,
@@ -414,11 +402,12 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     },
   ];
 
-  const typeGroups = group<SentenceType>(
-    sentences.map((s) => [s.sentence.type, sentenceSpan(s)]),
-  );
+  const typeEntries = sentences.map((s): [SentenceType, Span] => [
+    s.sentence.type,
+    sentenceSpan(s),
+  ]);
 
-  const subordinate = sentences.flatMap((s) =>
+  const placementEntries = sentences.flatMap((s) =>
     s.sentence.clauses
       .filter(
         (c) => (c.type === 'adverbial' || c.type === 'nonfinite') && c.position,
@@ -428,14 +417,11 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
         absolute(s.paragraph, c),
       ]),
   );
-  const placementGroups = group<ClausePosition>(subordinate);
 
-  const openerGroups = group<Opener>(
-    sentences.map((s) => {
-      const { opener, span } = classifyOpener(s);
-      return [opener, span];
-    }),
-  );
+  const openerEntries = sentences.map((s): [Opener, Span] => {
+    const { opener, span } = classifyOpener(s);
+    return [opener, span];
+  });
 
   const passiveSpans = sentences.flatMap((s) =>
     s.sentence.phrases
@@ -519,37 +505,39 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     },
   ];
 
-  const lemmaGroups = group<string>(
-    words
-      .filter(({ token }) => {
-        const lemma = token.lemma.toLowerCase();
-        return (
-          ['NOUN', 'VERB', 'ADJ', 'ADV'].includes(token.pos) &&
-          lemma.length >= 3 &&
-          !REPETITION_STOP_LEMMAS.has(lemma)
-        );
-      })
-      .map(({ s, token }) => [token.lemma.toLowerCase(), tokenSpan(s, token)]),
+  const lemmaGroups = Object.groupBy(
+    words.filter(({ token }) => {
+      const lemma = token.lemma.toLowerCase();
+      return (
+        ['NOUN', 'VERB', 'ADJ', 'ADV'].includes(token.pos) &&
+        lemma.length >= 3 &&
+        !REPETITION_STOP_LEMMAS.has(lemma)
+      );
+    }),
+    ({ token }) => token.lemma.toLowerCase(),
   );
-  const repeatedKeys = [...lemmaGroups.entries()]
-    .filter(([, spans]) => spans.length >= REPEATED_MIN_COUNT)
-    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+  const repeated = (Object.entries(lemmaGroups) as [string, typeof words][])
+    .filter(([, uses]) => uses.length >= REPEATED_MIN_COUNT)
+    .sort(
+      ([a, aUses], [b, bUses]) =>
+        bUses.length - aUses.length || a.localeCompare(b),
+    )
     .slice(0, REPEATED_LIMIT)
-    .map(([lemma]) => lemma);
-  const repeated = repeatedKeys.map((lemma) => {
-    const spans = lemmaGroups.get(lemma)!;
-    return {
+    .map(([lemma, uses]) => ({
       key: lemma,
       label: lemma,
-      count: spans.length,
-      share: wordCount === 0 ? 0 : spans.length / wordCount,
-      highlight: { id: `repeated:${lemma}`, spans },
-    };
-  });
+      count: uses.length,
+      share: uses.length / wordCount,
+      highlight: {
+        id: `repeated:${lemma}`,
+        spans: uses.map(({ s, token }) => tokenSpan(s, token)),
+      },
+    }));
 
-  const posGroups = group<PosClass>(
-    words.map(({ s, token }) => [posClassOf(token.pos), tokenSpan(s, token)]),
-  );
+  const posEntries = words.map(({ s, token }): [PosClass, Span] => [
+    posClassOf(token.pos),
+    tokenSpan(s, token),
+  ]);
 
   return {
     basics,
@@ -563,19 +551,19 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
       'type',
       SENTENCE_TYPES,
       SENTENCE_TYPE_LABELS,
-      typeGroups,
+      typeEntries,
     ),
     placement: distribution(
       'placement',
       ['fronted', 'medial', 'trailing'],
       POSITION_LABELS,
-      placementGroups,
+      placementEntries,
     ),
     openers: distribution(
       'opener',
       Object.keys(OPENER_LABELS) as Opener[],
       OPENER_LABELS,
-      openerGroups,
+      openerEntries,
     ),
     diction,
     repeated,
@@ -583,7 +571,7 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
       'pos',
       POS_CLASSES.filter((c) => c !== 'punct'),
       POS_LABELS,
-      posGroups,
+      posEntries,
     ),
   };
 }
