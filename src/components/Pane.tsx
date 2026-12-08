@@ -1,44 +1,35 @@
 import { Box, Typography } from '@mui/material';
-import type { ReactNode, Ref, UIEventHandler } from 'react';
+import type { ReactNode } from 'react';
+
+export const PANE_HEADER_HEIGHT = 36;
 
 interface PaneProps {
   title: string;
   headerContent?: ReactNode;
-  scrollRef: Ref<HTMLDivElement>;
-  onScroll: UIEventHandler<HTMLDivElement>;
   divided?: boolean;
   children: ReactNode;
 }
 
-export function Pane({
-  title,
-  headerContent,
-  scrollRef,
-  onScroll,
-  divided,
-  children,
-}: PaneProps) {
+/** Renders a header cell and a body cell into the shared scrolling grid of the workspace. */
+export function Pane({ title, headerContent, divided, children }: PaneProps) {
+  const divider = { borderLeft: divided ? 1 : 0, borderColor: 'divider' };
+
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        minWidth: 0,
-        minHeight: 0,
-        borderLeft: divided ? 1 : 0,
-        borderColor: 'divider',
-      }}
-    >
+    <>
       <Box
         sx={{
+          ...divider,
+          position: 'sticky',
+          top: 0,
+          zIndex: 1,
           display: 'flex',
           alignItems: 'center',
           gap: 2,
-          height: 36,
-          flexShrink: 0,
+          height: PANE_HEADER_HEIGHT,
           px: 2,
           borderBottom: 1,
-          borderColor: 'divider',
+          borderBottomColor: 'divider',
+          bgcolor: 'background.default',
           overflowX: 'auto',
           scrollbarWidth: 'none',
         }}
@@ -51,19 +42,7 @@ export function Pane({
         </Typography>
         {headerContent}
       </Box>
-      <Box
-        ref={scrollRef}
-        onScroll={onScroll}
-        sx={{
-          flex: 1,
-          minHeight: 0,
-          overflowY: 'auto',
-          overflowX: 'hidden',
-          scrollbarGutter: 'stable',
-        }}
-      >
-        {children}
-      </Box>
-    </Box>
+      <Box sx={{ ...divider, minWidth: 0 }}>{children}</Box>
+    </>
   );
 }
