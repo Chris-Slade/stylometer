@@ -1,6 +1,8 @@
 import {
   POS_LABELS,
+  POSITION_DESCRIPTIONS,
   POSITION_LABELS,
+  SENTENCE_TYPE_DESCRIPTIONS,
   SENTENCE_TYPE_LABELS,
 } from '#/content/labels';
 import type { ClausePosition, SentenceType, Token } from '#/parser/types';
@@ -48,6 +50,7 @@ export interface DistributionItem {
   label: string;
   count: number;
   share: number;
+  hint?: string;
   highlight?: Highlight;
 }
 
@@ -163,6 +166,7 @@ function distribution<K extends string>(
   keys: readonly K[],
   labels: Record<K, string>,
   entries: [K, Span][],
+  hints?: Record<K, string>,
 ): DistributionItem[] {
   const groups = Object.groupBy(entries, ([key]) => key);
   return keys.flatMap((key) => {
@@ -173,6 +177,7 @@ function distribution<K extends string>(
       label: labels[key],
       count: spans.length,
       share: spans.length / entries.length,
+      hint: hints?.[key],
       highlight: { id: `${prefix}:${key}`, spans },
     };
   });
@@ -383,6 +388,7 @@ export function computeMetrics(
     {
       label: 'Median length',
       value: formatNumber(median(lengths)),
+      hint: 'Median words per sentence.',
     },
     {
       label: 'Variation in length',
@@ -392,6 +398,7 @@ export function computeMetrics(
     {
       label: 'Shortest sentence',
       value: shortest ? String(shortest.words) : '—',
+      hint: 'Shortest sentence by word count.',
       highlight: shortest
         ? { id: 'rhythm:shortest', spans: [shortest.span] }
         : undefined,
@@ -399,6 +406,7 @@ export function computeMetrics(
     {
       label: 'Longest sentence',
       value: longest ? String(longest.words) : '—',
+      hint: 'Longest sentence by word count.',
       highlight: longest
         ? { id: 'rhythm:longest', spans: [longest.span] }
         : undefined,
@@ -561,12 +569,14 @@ export function computeMetrics(
       SENTENCE_TYPES,
       SENTENCE_TYPE_LABELS,
       typeEntries,
+      SENTENCE_TYPE_DESCRIPTIONS,
     ),
     placement: distribution(
       'placement',
       ['fronted', 'medial', 'trailing'],
       POSITION_LABELS,
       placementEntries,
+      POSITION_DESCRIPTIONS,
     ),
     openers: distribution(
       'opener',

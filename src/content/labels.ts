@@ -47,12 +47,30 @@ export const POSITION_LABELS: Record<ClausePosition, string> = {
   trailing: 'Trailing',
 };
 
+export const POSITION_DESCRIPTIONS: Record<ClausePosition, string> = {
+  fronted:
+    'Adverbial or nonfinite clause placed before the clause it modifies, as in “When the bell rang, we left.”',
+  medial:
+    'Adverbial or nonfinite clause interrupting the clause it modifies, as in “We, when the bell rang, left.”',
+  trailing:
+    'Adverbial or nonfinite clause placed after the clause it modifies, as in “We left when the bell rang.”',
+};
+
 export const SENTENCE_TYPE_LABELS: Record<SentenceType, string> = {
   simple: 'Simple',
   compound: 'Compound',
   complex: 'Complex',
   'compound-complex': 'Compound-complex',
   fragment: 'Fragment',
+};
+
+export const SENTENCE_TYPE_DESCRIPTIONS: Record<SentenceType, string> = {
+  simple: 'One independent clause and no dependent clauses.',
+  compound: 'Two or more independent clauses and no dependent clauses.',
+  complex: 'One independent clause and at least one dependent clause.',
+  'compound-complex':
+    'Two or more independent clauses and at least one dependent clause.',
+  fragment: 'Lacks an independent clause with a finite verb.',
 };
 
 export const POS_LABELS: Record<PosClass, string> = {

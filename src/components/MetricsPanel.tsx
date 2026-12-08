@@ -145,7 +145,7 @@ function Distribution({
     <Box>
       <Subheading>{title}</Subheading>
       {items.map((item) => (
-        <Row key={item.key} highlight={item.highlight}>
+        <Row key={item.key} highlight={item.highlight} hint={item.hint}>
           <Box
             component="span"
             sx={{
