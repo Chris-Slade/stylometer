@@ -33,8 +33,9 @@ export const CLAUSE_LABELS: Record<ClauseType, string> = {
 export const CLAUSE_DESCRIPTIONS: Record<ClauseType, string> = {
   independent: 'Main clause that can stand as a sentence',
   adverbial:
-    'Subordinate clause introduced by a word like because, when, or although',
-  relative: 'Clause that modifies a noun, introduced by who, which, or that',
+    'Subordinate clause introduced by a word like “because,” “when,” or “although”',
+  relative:
+    'Clause that modifies a noun, introduced by “who,” “which,” or “that”',
   complement: 'Clause that completes a verb, as in “said that…”',
   nonfinite:
     'Participial or infinitive clause, as in “Running late,” or “to finish it”',
