@@ -6,7 +6,13 @@ import type {
   SentenceType,
 } from '#/parser/types';
 import type { PosClass } from '#/render/nodes';
-import type { FontChoice, View, Measure, Redaction } from '#/state/settings';
+import type {
+  FontChoice,
+  FontSize,
+  View,
+  Measure,
+  Redaction,
+} from '#/state/settings';
 
 export const PHRASE_LABELS: Record<PhraseType, string> = {
   NP: 'Noun phrase',
@@ -95,6 +101,10 @@ export const FONT_LABELS: Record<FontChoice, string> = {
   sans: 'Sans',
   mono: 'Mono',
 };
+
+export function fontSizeLabel(size: FontSize): string {
+  return `${size} pt`;
+}
 
 export function measureLabel(measure: Measure): string {
   return measure === 'fill' ? 'Full width' : `${measure} characters`;

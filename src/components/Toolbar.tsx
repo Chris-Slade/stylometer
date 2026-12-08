@@ -22,6 +22,7 @@ import { useId, useState, type ReactNode } from 'react';
 
 import {
   FONT_LABELS,
+  fontSizeLabel,
   VIEW_LABELS,
   REDACTION_LABELS,
   ROLE_LABELS,
@@ -29,19 +30,32 @@ import {
 } from '#/content/labels';
 import { FUNCTION_ROLES } from '#/parser/types';
 import { useAppState } from '#/state/AppState';
-import type { FontChoice, View, Measure, Redaction } from '#/state/settings';
+import { FONT_SIZES } from '#/state/settings';
+import type {
+  FontChoice,
+  FontSize,
+  View,
+  Measure,
+  Redaction,
+} from '#/state/settings';
+
+function keysOf<T extends string>(record: Record<T, unknown>): T[] {
+  return Object.keys(record) as T[];
+}
 
 const MEASURES: Measure[] = ['fill', 80, 70, 60];
 
-function OptionSelect<T extends string>({
+function OptionSelect<T extends string | number>({
   label,
   value,
   options,
+  getLabel,
   onChange,
 }: {
   label: string;
   value: T;
-  options: Record<T, ReactNode>;
+  options: readonly T[];
+  getLabel: (value: T) => ReactNode;
   onChange: (value: T) => void;
 }) {
   const id = useId();
@@ -56,9 +70,9 @@ function OptionSelect<T extends string>({
         MenuProps={{ transitionDuration: 0 }}
         sx={{ fontSize: '0.8125rem', '& .MuiSelect-select': { py: 0.5 } }}
       >
-        {(Object.keys(options) as T[]).map((key) => (
-          <MenuItem key={key} value={key} dense>
-            {options[key]}
+        {options.map((option) => (
+          <MenuItem key={option} value={option} dense>
+            {getLabel(option)}
           </MenuItem>
         ))}
       </Select>
@@ -162,13 +176,15 @@ export function Toolbar() {
       <OptionSelect<View>
         label="View"
         value={settings.view}
-        options={VIEW_LABELS}
+        options={keysOf(VIEW_LABELS)}
+        getLabel={(view) => VIEW_LABELS[view]}
         onChange={(view) => updateSettings({ view })}
       />
       <OptionSelect<Redaction>
         label="Redaction"
         value={settings.redaction}
-        options={REDACTION_LABELS}
+        options={keysOf(REDACTION_LABELS)}
+        getLabel={(redaction) => REDACTION_LABELS[redaction]}
         onChange={(redaction) => updateSettings({ redaction })}
       />
       <MenuButton
@@ -231,8 +247,16 @@ export function Toolbar() {
       <OptionSelect<FontChoice>
         label="Typeface"
         value={settings.font}
-        options={FONT_LABELS}
+        options={keysOf(FONT_LABELS)}
+        getLabel={(font) => FONT_LABELS[font]}
         onChange={(font) => updateSettings({ font })}
+      />
+      <OptionSelect<FontSize>
+        label="Size"
+        value={settings.fontSize}
+        options={FONT_SIZES}
+        getLabel={fontSizeLabel}
+        onChange={(fontSize) => updateSettings({ fontSize })}
       />
       <Box sx={{ flex: 1 }} />
       <ColorSchemeToggle />

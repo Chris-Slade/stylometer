@@ -13,7 +13,7 @@ export const PROSE_PADDING_Y = 24;
 export function proseTypography(settings: ViewSettings): CSSObject {
   return {
     fontFamily: FONT_STACKS[settings.font],
-    fontSize: '1.0625rem',
+    fontSize: `${settings.fontSize}pt`,
     fontWeight: 400,
     fontStyle: 'normal',
     lineHeight: 1.8,
