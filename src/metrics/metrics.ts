@@ -6,6 +6,7 @@ import {
 import type { ClausePosition, SentenceType, Token } from '#/parser/types';
 import { SENTENCE_TYPES } from '#/parser/types';
 import { POS_CLASSES, posClassOf, type PosClass } from '#/render/nodes';
+import { DEFAULT_SETTINGS } from '#/state/settings';
 
 import {
   absolute,
@@ -26,7 +27,6 @@ export const WORDS_PER_MINUTE = 238;
 const MTLD_THRESHOLD = 0.72;
 const MTLD_MIN_WORDS = 50;
 const MONOTONY_MIN_RUN = 3;
-const MONOTONY_MAX_SPREAD = 3;
 const REPEATED_MIN_COUNT = 3;
 const REPEATED_LIMIT = 8;
 const HISTOGRAM_MAX_BINS = 10;
@@ -281,7 +281,7 @@ export function histogram(
   return bins;
 }
 
-function monotonousRuns(lengths: SentenceLength[]): Span[] {
+function monotonousRuns(lengths: SentenceLength[], maxSpread: number): Span[] {
   const runs: Span[] = [];
   let start = 0;
   const flush = (end: number) => {
@@ -296,7 +296,7 @@ function monotonousRuns(lengths: SentenceLength[]): Span[] {
     const window = lengths.slice(start, i + 1).map((l) => l.words);
     if (
       i === lengths.length ||
-      Math.max(...window) - Math.min(...window) > MONOTONY_MAX_SPREAD
+      Math.max(...window) - Math.min(...window) > maxSpread
     ) {
       flush(i);
       start = i;
@@ -305,7 +305,16 @@ function monotonousRuns(lengths: SentenceLength[]): Span[] {
   return runs;
 }
 
-export function computeMetrics(scope: MetricScope): MetricsReport {
+export interface MetricOptions {
+  monotonySpread: number;
+}
+
+export function computeMetrics(
+  scope: MetricScope,
+  { monotonySpread }: MetricOptions = {
+    monotonySpread: DEFAULT_SETTINGS.monotonySpread,
+  },
+): MetricsReport {
   const { sentences, paragraphs } = scope;
   const words = sentences.flatMap((s) =>
     s.words.map((token) => ({ s, token })),
@@ -329,7 +338,7 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     (best, l) => (!best || l.words > best.words ? l : best),
     null,
   );
-  const runs = monotonousRuns(sentenceLengths);
+  const runs = monotonousRuns(sentenceLengths, monotonySpread);
   const paragraphLengths = paragraphs.map((group) => ({
     words: group.reduce((sum, s) => sum + s.words.length, 0),
     span: {
@@ -397,7 +406,7 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     {
       label: 'Monotonous runs',
       value: String(runs.length),
-      hint: `Stretches of ${MONOTONY_MIN_RUN}+ consecutive sentences whose lengths differ by at most ${MONOTONY_MAX_SPREAD} words`,
+      hint: `Stretches of ${MONOTONY_MIN_RUN}+ consecutive sentences whose lengths differ by at most ${monotonySpread} ${monotonySpread === 1 ? 'word' : 'words'}`,
       highlight: { id: 'rhythm:runs', spans: runs },
     },
   ];

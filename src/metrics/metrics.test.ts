@@ -8,6 +8,7 @@ import {
   computeMetrics,
   histogram,
   mtld,
+  type MetricOptions,
   type MetricsReport,
   type Stat,
 } from './metrics';
@@ -16,11 +17,15 @@ import { scopeOf } from './scope';
 function report(
   text: string,
   selection: { start: number; end: number } | null = null,
+  options?: MetricOptions,
 ): MetricsReport {
   const parses = new Map<string, ParagraphParse>(
     text.split('\n').map((line) => [line, ruleParser.parseParagraph(line)]),
   );
-  return computeMetrics(scopeOf(assembleDocument(text, parses), selection));
+  return computeMetrics(
+    scopeOf(assembleDocument(text, parses), selection),
+    options,
+  );
 }
 
 function stat(stats: Stat[], label: string): Stat {
@@ -70,6 +75,18 @@ describe('sentence stats', () => {
     const text =
       'The cat sat down. The dog ran off. The bird flew away. Then, after a very long pause, everyone in the room laughed together.';
     expect(stat(report(text).sentenceStats, 'Monotonous runs').value).toBe('1');
+  });
+
+  it('uses the configured spread to find monotonous runs', () => {
+    const text =
+      'One two three. One two three four five six. One two three four five six seven eight nine.';
+    const runs = (monotonySpread: number) =>
+      stat(
+        report(text, null, { monotonySpread }).sentenceStats,
+        'Monotonous runs',
+      ).value;
+    expect(runs(2)).toBe('0');
+    expect(runs(6)).toBe('1');
   });
 });
 

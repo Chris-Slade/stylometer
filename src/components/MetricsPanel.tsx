@@ -4,11 +4,12 @@ import {
   Box,
   ButtonBase,
   IconButton,
+  Slider,
   Tooltip,
   Typography,
 } from '@mui/material';
 import { BarChart } from '@mui/x-charts/BarChart';
-import { useMemo, type ReactNode } from 'react';
+import { useId, useMemo, type ReactNode } from 'react';
 
 import {
   computeMetrics,
@@ -20,6 +21,7 @@ import {
 } from '#/metrics/metrics';
 import { scopeOf } from '#/metrics/scope';
 import { useAppStore } from '#/state/appStore';
+import { MAX_MONOTONY_SPREAD, MIN_MONOTONY_SPREAD } from '#/state/settings';
 
 export function revealSentence(key: string) {
   document
@@ -188,6 +190,47 @@ function Distribution({
   );
 }
 
+function wordCount(n: number) {
+  return `${n} ${n === 1 ? 'word' : 'words'}`;
+}
+
+function MonotonyThreshold({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const id = useId();
+  return (
+    <Box>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+        <Subheading>
+          <span id={id}>Monotony threshold</span>
+        </Subheading>
+        <Typography
+          variant="caption"
+          sx={{ color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}
+        >
+          Within {wordCount(value)}
+        </Typography>
+      </Box>
+      <Slider
+        size="small"
+        aria-labelledby={id}
+        min={MIN_MONOTONY_SPREAD}
+        max={MAX_MONOTONY_SPREAD}
+        step={1}
+        marks
+        value={value}
+        getAriaValueText={wordCount}
+        onChange={(_, next) => onChange(next)}
+        sx={{ color: 'text.secondary' }}
+      />
+    </Box>
+  );
+}
+
 function LengthChart({
   title,
   unit,
@@ -304,7 +347,12 @@ export function MetricsPanel() {
     () => scopeOf(settled, selection),
     [settled, selection],
   );
-  const report = useMemo(() => computeMetrics(scope), [scope]);
+  const monotonySpread = useAppStore((state) => state.settings.monotonySpread);
+  const updateSettings = useAppStore((state) => state.updateSettings);
+  const report = useMemo(
+    () => computeMetrics(scope, { monotonySpread }),
+    [scope, monotonySpread],
+  );
 
   const scopeLabel =
     scope.kind === 'selection'
@@ -383,6 +431,10 @@ export function MetricsPanel() {
           </Section>
           <Section title="Sentence Statistics">
             <StatList stats={report.sentenceStats} />
+            <MonotonyThreshold
+              value={monotonySpread}
+              onChange={(n) => updateSettings({ monotonySpread: n })}
+            />
             <LengthChart
               title="Words per sentence"
               unit="Sentence"

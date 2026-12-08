@@ -8,6 +8,8 @@ export const FONT_SIZES = [
 ] as const;
 export type FontSize = (typeof FONT_SIZES)[number];
 export type Measure = 'fill' | 80 | 70 | 60;
+export const MIN_MONOTONY_SPREAD = 1;
+export const MAX_MONOTONY_SPREAD = 12;
 
 export interface ViewSettings {
   view: View;
@@ -16,6 +18,8 @@ export interface ViewSettings {
   font: FontChoice;
   fontSize: FontSize;
   measure: Measure;
+  /** Largest difference in words between sentences that still counts as a monotonous run. */
+  monotonySpread: number;
 }
 
 export const DEFAULT_SETTINGS: ViewSettings = {
@@ -25,6 +29,7 @@ export const DEFAULT_SETTINGS: ViewSettings = {
   font: 'serif',
   fontSize: 12,
   measure: 'fill',
+  monotonySpread: 3,
 };
 
 export const FONT_STACKS: Record<FontChoice, string> = {
