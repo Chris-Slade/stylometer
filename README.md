@@ -1,179 +1,39 @@
-Welcome to your new TanStack Start app!
+# Stylometer
 
-# Getting Started
+![Stylometer screenshot](./screenshots/screenshot.png)
 
-To run this application:
+## Overview
 
-```bash
-pnpm install
-pnpm dev
+A browser-based tool for analyzing prose style. This was written to gain familiarity with TanStack Start and Vite+, but I endeavored to make it a tool I would personally use.
+
+The core idea behind Stylometer is to present a simplified view of the structure of your prose. You type (or more realistically, paste — it's not a full-fledged text editor) your text into the left panel, and the paragraph, sentence, and phrase structure is outlined on the right. The following grammatical elements are displayed, with options to narrow it down to simpler views:
+
+- **Clauses**: Independent, adverbial, relative, complement, and nonfinite clauses.
+- **Phrases**: Noun, verb, prepositional, adjective, and adverb phrases.
+- **Parts of Speech**: Nouns, verbs, prepositions, adjectives, adverbs, pronouns, determiners, conjunctions, numbers, and punctuation.
+
+Individual words or phrases are covered up, allowing you to scan the structure of the text to spot common grammatical patterns without respect to the contents of the words themselves. Think of it as a syntax-highlighting minimap for your prose.
+
+In addition to the structural view, a toggleable lower third displays various stylometrics. These range from basic statistics (word, sentence, paragraph, and character counts) to more complex stylistic metrics such as [MTLD](https://www.proquest.com/openview/860b2901fa90c6e68e46cd9111bd2d1c), nominalizations per 100 words, plus measurements of a few commonly critiqued writing habits (filler/hedge words, "-ly" adverbs, and the like).
+
+## Architecture
+
+Static React app using [TanStack Start](https://tanstack.com/start) in SPA mode, [MUI](https://mui.com/material-ui/), and [Zustand](https://zustand.docs.pmnd.rs/). All data processing is performed client side and never leaves the browser.
+
+## Implementation
+
+[winkNLP](https://winkjs.org/wink-nlp.html) with the [English lite web model](https://github.com/winkjs/wink-eng-lite-web-model) is used for the key NLP tasks of tokenizing and tagging. The model is ~1MB gzipped and seems reasonably accurate in my testing. It's abstracted by a generic `Parser` interface in case I decide to change the parser.
+
+## Development
+
+The project uses [Vite+](https://viteplus.dev/guide/), a toolchain that handles the Node.js runtime, the package manager (pnpm), and the dev, build, lint, format and test tools.
+
+```sh
+vp install      # install dependencies
+vp run dev      # start the dev server on http://localhost:3000
+vp check        # format, lint, and type check
+vp test         # run unit tests
+vp run build    # build the static site into dist/client
 ```
 
-# Building For Production
-
-To build this application for production:
-
-```bash
-pnpm build
-```
-
-## Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from '@tanstack/react-router';
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router';
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-});
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start';
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString();
-});
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('');
-
-  useEffect(() => {
-    getServerTime().then(setTime);
-  }, []);
-
-  return <div>Server time: {time}</div>;
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router';
-import { json } from '@tanstack/react-start';
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-});
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router';
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people');
-    return response.json();
-  },
-  component: PeopleComponent,
-});
-
-function PeopleComponent() {
-  const data = Route.useLoaderData();
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  );
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+Pushes to `main` are checked, tested, built, and deployed to GitHub Pages by `.github/workflows/deploy.yml`. Actions are locked with [`gh actions-lock`](https://github.com/github/gh-actions-lock/) and linted with [Zizmor](https://docs.zizmor.sh/).
