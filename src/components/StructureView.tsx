@@ -1,7 +1,6 @@
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useState, type MouseEvent } from 'react';
 
-import { SAMPLE_TEXT } from '#/content/sample';
 import { StructuredText } from '#/render/StructuredText';
 import { proseColumn, proseTypography, structureStyles } from '#/render/styles';
 import { useHighlightStyles } from '#/render/useHighlightStyles';
@@ -18,7 +17,7 @@ function hoverTargetOf(element: HTMLElement): HoverTarget | null {
 }
 
 export function StructureView() {
-  const { text, setText, settled, settings, hover, setHover } = useAppState();
+  const { text, settled, settings, hover, setHover } = useAppState();
   const highlightSx = useHighlightStyles(settled);
   const linkSx = useLinkStyles(settled, true);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -74,13 +73,6 @@ export function StructureView() {
           <Typography sx={{ color: 'text.secondary' }}>
             The structure of your prose appears here.
           </Typography>
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => setText(SAMPLE_TEXT)}
-          >
-            Load sample text
-          </Button>
         </Box>
       )}
     </Box>
