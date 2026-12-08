@@ -5,17 +5,20 @@ import {
   Box,
   Button,
   Checkbox,
+  FormControl,
+  InputLabel,
   ListItemIcon,
   ListItemText,
   Menu,
   MenuItem,
+  Select,
   ToggleButton,
   ToggleButtonGroup,
   Tooltip,
   Typography,
 } from '@mui/material';
 import { useColorScheme } from '@mui/material/styles';
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 
 import {
   FONT_LABELS,
@@ -30,7 +33,7 @@ import type { FontChoice, View, Measure, Redaction } from '#/state/settings';
 
 const MEASURES: Measure[] = ['fill', 80, 70, 60];
 
-function Group<T extends string>({
+function OptionSelect<T extends string>({
   label,
   value,
   options,
@@ -41,27 +44,25 @@ function Group<T extends string>({
   options: Record<T, ReactNode>;
   onChange: (value: T) => void;
 }) {
+  const id = useId();
   return (
-    <ToggleButtonGroup
-      size="small"
-      exclusive
-      value={value}
-      aria-label={label}
-      onChange={(_, next: T | null) => next && onChange(next)}
-      sx={{
-        '& .MuiToggleButton-root': {
-          py: 0.25,
-          px: 1.25,
-          fontSize: '0.8125rem',
-        },
-      }}
-    >
-      {(Object.keys(options) as T[]).map((key) => (
-        <ToggleButton key={key} value={key}>
-          {options[key]}
-        </ToggleButton>
-      ))}
-    </ToggleButtonGroup>
+    <FormControl size="small" sx={{ minWidth: 120, flexShrink: 0 }}>
+      <InputLabel id={id}>{label}</InputLabel>
+      <Select<T>
+        labelId={id}
+        label={label}
+        value={value}
+        onChange={(event) => onChange(event.target.value as T)}
+        MenuProps={{ transitionDuration: 0 }}
+        sx={{ fontSize: '0.8125rem', '& .MuiSelect-select': { py: 0.5 } }}
+      >
+        {(Object.keys(options) as T[]).map((key) => (
+          <MenuItem key={key} value={key} dense>
+            {options[key]}
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
 
@@ -158,13 +159,13 @@ export function Toolbar() {
       >
         Stylometer
       </Typography>
-      <Group<View>
+      <OptionSelect<View>
         label="View"
         value={settings.view}
         options={VIEW_LABELS}
         onChange={(view) => updateSettings({ view })}
       />
-      <Group<Redaction>
+      <OptionSelect<Redaction>
         label="Redaction"
         value={settings.redaction}
         options={REDACTION_LABELS}
@@ -227,7 +228,7 @@ export function Toolbar() {
           ))
         }
       </MenuButton>
-      <Group<FontChoice>
+      <OptionSelect<FontChoice>
         label="Typeface"
         value={settings.font}
         options={FONT_LABELS}
