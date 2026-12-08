@@ -319,8 +319,8 @@ export function MetricsPanel() {
           <Section title="Basics">
             <StatList stats={report.basics} />
           </Section>
-          <Section title="Rhythm">
-            <StatList stats={report.rhythm} />
+          <Section title="Sentence Statistics">
+            <StatList stats={report.sentenceStats} />
             <LengthChart
               title="Words per sentence"
               values={report.sentenceLengths.map((l) => l.words)}

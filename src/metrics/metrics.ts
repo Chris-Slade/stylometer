@@ -58,7 +58,7 @@ export interface SentenceLength {
 
 export interface MetricsReport {
   basics: Stat[];
-  rhythm: Stat[];
+  sentenceStats: Stat[];
   sentenceLengths: SentenceLength[];
   paragraphLengths: number[];
   syntax: Stat[];
@@ -324,17 +324,20 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     },
   ];
 
-  const rhythm: Stat[] = [
+  const sentenceStats: Stat[] = [
     {
-      label: 'Mean sentence length',
+      label: 'Average length',
       value: formatNumber(mean(lengths)),
       hint: 'Words per sentence',
     },
-    { label: 'Median sentence length', value: formatNumber(median(lengths)) },
     {
-      label: 'Length variation',
+      label: 'Median length',
+      value: formatNumber(median(lengths)),
+    },
+    {
+      label: 'Variation in length',
       value: formatNumber(standardDeviation(lengths)),
-      hint: 'Standard deviation of sentence length in words; higher means more varied rhythm',
+      hint: 'Standard deviation of words per sentence',
     },
     {
       label: 'Shortest sentence',
@@ -497,7 +500,7 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
 
   return {
     basics,
-    rhythm,
+    sentenceStats,
     sentenceLengths,
     paragraphLengths: paragraphs.map((group) =>
       group.reduce((sum, s) => sum + s.words.length, 0),
