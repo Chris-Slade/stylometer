@@ -4,7 +4,13 @@ import { assembleDocument } from '#/document/model';
 import { ruleParser } from '#/parser/ruleParser';
 import type { ParagraphParse } from '#/parser/types';
 
-import { computeMetrics, mtld, type MetricsReport, type Stat } from './metrics';
+import {
+  computeMetrics,
+  histogram,
+  mtld,
+  type MetricsReport,
+  type Stat,
+} from './metrics';
 import { scopeOf } from './scope';
 
 function report(
@@ -64,6 +70,51 @@ describe('sentence stats', () => {
     const text =
       'The cat sat down. The dog ran off. The bird flew away. Then, after a very long pause, everyone in the room laughed together.';
     expect(stat(report(text).sentenceStats, 'Monotonous runs').value).toBe('1');
+  });
+});
+
+describe('length histograms', () => {
+  const span = { start: 0, end: 1 };
+
+  it('uses one bin per length for narrow ranges', () => {
+    const bins = histogram(
+      'h',
+      [2, 4, 4].map((words) => ({ words, span })),
+    );
+    expect(bins.map((b) => [b.label, b.count])).toEqual([
+      ['2', 1],
+      ['3', 0],
+      ['4', 2],
+    ]);
+  });
+
+  it('widens bins to keep their number small', () => {
+    const bins = histogram(
+      'h',
+      [3, 17, 41].map((words) => ({ words, span })),
+    );
+    expect(bins.map((b) => [b.label, b.count])).toEqual([
+      ['0–4', 1],
+      ['5–9', 0],
+      ['10–14', 0],
+      ['15–19', 1],
+      ['20–24', 0],
+      ['25–29', 0],
+      ['30–34', 0],
+      ['35–39', 0],
+      ['40–44', 1],
+    ]);
+  });
+
+  it('bins sentences and paragraphs by word count', () => {
+    const { sentenceHistogram, paragraphHistogram } = report(
+      'One two. One two three.\n\nOne two three four five.',
+    );
+    expect(sentenceHistogram.map((b) => b.count)).toEqual([1, 1, 0, 1]);
+    expect(paragraphHistogram.map((b) => [b.label, b.count])).toEqual([
+      ['5', 2],
+    ]);
+    expect(paragraphHistogram[0].highlight.spans).toHaveLength(2);
   });
 });
 

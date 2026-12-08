@@ -14,6 +14,7 @@ import {
   computeMetrics,
   type DistributionItem,
   type Highlight,
+  type HistogramBin,
   type SentenceLength,
   type Stat,
 } from '#/metrics/metrics';
@@ -236,6 +237,62 @@ function LengthChart({
   );
 }
 
+function Histogram({
+  title,
+  unit,
+  bins,
+}: {
+  title: string;
+  unit: string;
+  bins: HistogramBin[];
+}) {
+  const toggleHighlight = useAppStore((state) => state.toggleHighlight);
+  if (bins.length === 0) return null;
+  return (
+    <Box>
+      <Subheading>{title}</Subheading>
+      <BarChart
+        height={140}
+        skipAnimation
+        hideLegend
+        margin={{ top: 4, right: 4, bottom: 0, left: 0 }}
+        series={[
+          {
+            data: bins.map((bin) => bin.count),
+            color: 'var(--mui-palette-text-secondary)',
+            valueFormatter: (v) => `${v} ${v === 1 ? unit : `${unit}s`}`,
+          },
+        ]}
+        xAxis={[
+          {
+            scaleType: 'band',
+            data: bins.map((bin) => bin.label),
+            label: 'Words',
+            height: 40,
+            disableTicks: true,
+            categoryGapRatio: 0.1,
+            valueFormatter: (v: string, context) =>
+              context.location === 'tooltip' ? `${v} words` : v,
+          },
+        ]}
+        yAxis={[
+          {
+            label: `${unit[0].toUpperCase()}${unit.slice(1)}s`,
+            width: 44,
+            tickNumber: 3,
+            tickMinStep: 1,
+          },
+        ]}
+        onItemClick={(_, item) => {
+          const bin = bins[item.dataIndex];
+          if (bin.count > 0) toggleHighlight(bin.highlight);
+        }}
+        sx={{ '& .MuiBarElement-root': { cursor: 'pointer' } }}
+      />
+    </Box>
+  );
+}
+
 export function MetricsPanel() {
   const settled = useAppStore((state) => state.settled);
   const analyzing = useAppStore((state) => !state.live.complete);
@@ -336,6 +393,16 @@ export function MetricsPanel() {
               title="Words per paragraph"
               unit="Paragraph"
               values={report.paragraphLengths}
+            />
+            <Histogram
+              title="Sentence length histogram"
+              unit="sentence"
+              bins={report.sentenceHistogram}
+            />
+            <Histogram
+              title="Paragraph length histogram"
+              unit="paragraph"
+              bins={report.paragraphHistogram}
             />
           </Section>
           <Section title="Syntax">

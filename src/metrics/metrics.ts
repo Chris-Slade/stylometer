@@ -29,6 +29,7 @@ const MONOTONY_MIN_RUN = 3;
 const MONOTONY_MAX_SPREAD = 3;
 const REPEATED_MIN_COUNT = 3;
 const REPEATED_LIMIT = 8;
+const HISTOGRAM_MAX_BINS = 10;
 
 export interface Highlight {
   id: string;
@@ -56,11 +57,20 @@ export interface SentenceLength {
   span: Span;
 }
 
+export interface HistogramBin {
+  key: string;
+  label: string;
+  count: number;
+  highlight: Highlight;
+}
+
 export interface MetricsReport {
   basics: Stat[];
   sentenceStats: Stat[];
   sentenceLengths: SentenceLength[];
   paragraphLengths: number[];
+  sentenceHistogram: HistogramBin[];
+  paragraphHistogram: HistogramBin[];
   syntax: Stat[];
   sentenceTypes: DistributionItem[];
   placement: DistributionItem[];
@@ -247,6 +257,42 @@ function fillerSpans(s: ScopedSentence): Span[] {
   return spans;
 }
 
+function binWidth(range: number): number {
+  const target = Math.ceil(range / HISTOGRAM_MAX_BINS);
+  for (let magnitude = 1; ; magnitude *= 10) {
+    for (const step of [1, 2, 5]) {
+      if (step * magnitude >= target) return step * magnitude;
+    }
+  }
+}
+
+export function histogram(
+  prefix: string,
+  items: { words: number; span: Span }[],
+): HistogramBin[] {
+  if (items.length === 0) return [];
+  const values = items.map((item) => item.words);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const width = binWidth(max - min + 1);
+  const first = Math.floor(min / width) * width;
+  const bins: HistogramBin[] = [];
+  for (let low = first; low <= max; low += width) {
+    const high = low + width - 1;
+    const key = width === 1 ? String(low) : `${low}-${high}`;
+    const spans = items
+      .filter((item) => item.words >= low && item.words <= high)
+      .map((item) => item.span);
+    bins.push({
+      key,
+      label: width === 1 ? key : `${low}–${high}`,
+      count: spans.length,
+      highlight: { id: `${prefix}:${key}`, spans },
+    });
+  }
+  return bins;
+}
+
 function monotonousRuns(lengths: SentenceLength[]): Span[] {
   const runs: Span[] = [];
   let start = 0;
@@ -296,6 +342,13 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     null,
   );
   const runs = monotonousRuns(sentenceLengths);
+  const paragraphLengths = paragraphs.map((group) => ({
+    words: group.reduce((sum, s) => sum + s.words.length, 0),
+    span: {
+      start: sentenceSpan(group[0]).start,
+      end: sentenceSpan(group[group.length - 1]).end,
+    },
+  }));
 
   const characters = sentences.reduce(
     (sum, s) => sum + s.sentence.tokens.reduce((n, t) => n + t.text.length, 0),
@@ -502,9 +555,9 @@ export function computeMetrics(scope: MetricScope): MetricsReport {
     basics,
     sentenceStats,
     sentenceLengths,
-    paragraphLengths: paragraphs.map((group) =>
-      group.reduce((sum, s) => sum + s.words.length, 0),
-    ),
+    paragraphLengths: paragraphLengths.map((p) => p.words),
+    sentenceHistogram: histogram('histogram:sentence', sentenceLengths),
+    paragraphHistogram: histogram('histogram:paragraph', paragraphLengths),
     syntax,
     sentenceTypes: distribution(
       'type',
