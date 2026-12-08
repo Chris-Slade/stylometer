@@ -10,7 +10,7 @@ import {
 } from '#/content/labels';
 import { tokenAt } from '#/document/model';
 import { posClassOf } from '#/render/nodes';
-import { useAppState } from '#/state/AppState';
+import { useAppStore } from '#/state/appStore';
 
 function Line({ label, value }: { label: string; value: string }) {
   return (
@@ -24,7 +24,8 @@ function Line({ label, value }: { label: string; value: string }) {
 }
 
 export function HoverCard({ anchor }: { anchor: HTMLElement | null }) {
-  const { hover, settled } = useAppState();
+  const hover = useAppStore((state) => state.hover);
+  const settled = useAppStore((state) => state.settled);
   const located = hover ? tokenAt(settled, hover.tokenKey) : null;
   if (!anchor || !located) return null;
 

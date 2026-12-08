@@ -18,7 +18,7 @@ import {
   type Stat,
 } from '#/metrics/metrics';
 import { scopeOf } from '#/metrics/scope';
-import { useAppState } from '#/state/AppState';
+import { useAppStore } from '#/state/appStore';
 
 export function revealSentence(key: string) {
   document
@@ -68,7 +68,8 @@ function Row({
   hint?: string;
   children: ReactNode;
 }) {
-  const { highlight: active, toggleHighlight } = useAppState();
+  const active = useAppStore((state) => state.highlight);
+  const toggleHighlight = useAppStore((state) => state.toggleHighlight);
   const interactive = !!highlight && highlight.spans.length > 0;
   const selected = interactive && active?.id === highlight.id;
   const row = (
@@ -236,14 +237,12 @@ function LengthChart({
 }
 
 export function MetricsPanel() {
-  const {
-    settled,
-    live,
-    selection,
-    metricsOpen,
-    setMetricsOpen,
-    toggleHighlight,
-  } = useAppState();
+  const settled = useAppStore((state) => state.settled);
+  const live = useAppStore((state) => state.live);
+  const selection = useAppStore((state) => state.selection);
+  const metricsOpen = useAppStore((state) => state.metricsOpen);
+  const setMetricsOpen = useAppStore((state) => state.setMetricsOpen);
+  const toggleHighlight = useAppStore((state) => state.toggleHighlight);
   const scope = useMemo(
     () => scopeOf(settled, selection),
     [settled, selection],

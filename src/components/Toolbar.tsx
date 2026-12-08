@@ -29,7 +29,7 @@ import {
   measureLabel,
 } from '#/content/labels';
 import { FUNCTION_ROLES } from '#/parser/types';
-import { useAppState } from '#/state/AppState';
+import { useAppStore } from '#/state/appStore';
 import { FONT_SIZES } from '#/state/settings';
 import type {
   FontChoice,
@@ -149,7 +149,8 @@ function ColorSchemeToggle() {
 }
 
 export function Toolbar() {
-  const { settings, updateSettings } = useAppState();
+  const settings = useAppStore((state) => state.settings);
+  const updateSettings = useAppStore((state) => state.updateSettings);
   const hiddenCount = FUNCTION_ROLES.length - settings.visibleRoles.length;
 
   return (

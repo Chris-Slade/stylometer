@@ -10,10 +10,14 @@ import {
 } from '#/render/styles';
 import { useHighlightStyles } from '#/render/useHighlightStyles';
 import { useLinkStyles } from '#/render/useLinkStyles';
-import { useAppState } from '#/state/AppState';
+import { useAppStore } from '#/state/appStore';
 
 export function Editor() {
-  const { text, setText, live, settings, setSelection } = useAppState();
+  const text = useAppStore((state) => state.text);
+  const setText = useAppStore((state) => state.setText);
+  const live = useAppStore((state) => state.live);
+  const settings = useAppStore((state) => state.settings);
+  const setSelection = useAppStore((state) => state.setSelection);
   const highlightSx = useHighlightStyles(live);
   const linkSx = useLinkStyles(live, false);
 

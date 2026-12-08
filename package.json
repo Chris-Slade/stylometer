@@ -29,7 +29,8 @@
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
     "wink-eng-lite-web-model": "^1.8.1",
-    "wink-nlp": "^2.4.0"
+    "wink-nlp": "^2.4.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@tanstack/devtools-vite": "0.8.7",

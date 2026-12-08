@@ -9,7 +9,7 @@ import {
 } from '#/content/labels';
 import { CLAUSE_TYPES, PHRASE_TYPES } from '#/parser/types';
 import { POS_CLASSES } from '#/render/nodes';
-import { useAppState } from '#/state/AppState';
+import { useAppStore } from '#/state/appStore';
 import type { View } from '#/state/settings';
 
 type Swatch = 'fill' | 'band';
@@ -87,7 +87,7 @@ function entriesFor(view: View): Entry[] {
 }
 
 export function Legend() {
-  const { settings } = useAppState();
+  const settings = useAppStore((state) => state.settings);
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
       {entriesFor(settings.view).map((entry) => (

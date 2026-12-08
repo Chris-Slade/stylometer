@@ -2,7 +2,7 @@ import type { CSSObject, Theme } from '@mui/material/styles';
 import { useMemo } from 'react';
 
 import { sentenceAt, type DocModel } from '#/document/model';
-import { useAppState } from '#/state/AppState';
+import { useAppStore } from '#/state/appStore';
 
 /**
  * Styles that echo pointer and caret position across panes: the hovered phrase (or token) and,
@@ -12,7 +12,8 @@ export function useLinkStyles(
   doc: DocModel,
   showCursor: boolean,
 ): (theme: Theme) => CSSObject {
-  const { hover, selection } = useAppState();
+  const hover = useAppStore((state) => state.hover);
+  const selection = useAppStore((state) => state.selection);
   const cursorSentence = useMemo(
     () => (showCursor ? sentenceAt(doc, selection.start)?.key : undefined),
     [doc, selection.start, showCursor],
