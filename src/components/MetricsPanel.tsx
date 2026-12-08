@@ -188,10 +188,12 @@ function Distribution({
 
 function LengthChart({
   title,
+  unit,
   values,
   onSelect,
 }: {
   title: string;
+  unit: string;
   values: number[];
   onSelect?: (index: number) => void;
 }) {
@@ -200,10 +202,10 @@ function LengthChart({
     <Box>
       <Subheading>{title}</Subheading>
       <BarChart
-        height={88}
+        height={140}
         skipAnimation
         hideLegend
-        margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+        margin={{ top: 4, right: 4, bottom: 0, left: 0 }}
         series={[
           {
             data: values,
@@ -215,11 +217,15 @@ function LengthChart({
           {
             scaleType: 'band',
             data: values.map((_, i) => i + 1),
-            position: 'none',
+            label: unit,
+            height: 40,
+            disableTicks: true,
             categoryGapRatio: 0.25,
+            valueFormatter: (v: number, context) =>
+              context.location === 'tooltip' ? `${unit} ${v}` : String(v),
           },
         ]}
-        yAxis={[{ position: 'none' }]}
+        yAxis={[{ label: 'Words', width: 44, tickNumber: 3 }]}
         onItemClick={(_, item) => onSelect?.(item.dataIndex)}
         sx={{
           '& .MuiBarElement-root': { cursor: onSelect ? 'pointer' : 'default' },
@@ -323,11 +329,13 @@ export function MetricsPanel() {
             <StatList stats={report.sentenceStats} />
             <LengthChart
               title="Words per sentence"
+              unit="Sentence"
               values={report.sentenceLengths.map((l) => l.words)}
               onSelect={selectSentence(report.sentenceLengths)}
             />
             <LengthChart
               title="Words per paragraph"
+              unit="Paragraph"
               values={report.paragraphLengths}
             />
           </Section>
