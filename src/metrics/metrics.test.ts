@@ -47,21 +47,23 @@ describe('selection scope', () => {
   });
 });
 
-describe('rhythm', () => {
+describe('sentence stats', () => {
   it('summarizes sentence lengths', () => {
-    const { rhythm, sentenceLengths } = report(
+    const { sentenceStats, sentenceLengths } = report(
       'One two. One two three four. One two three four five six.',
     );
     expect(sentenceLengths.map((l) => l.words)).toEqual([2, 4, 6]);
-    expect(stat(rhythm, 'Mean sentence length').value).toBe('4');
-    expect(stat(rhythm, 'Median sentence length').value).toBe('4');
-    expect(stat(rhythm, 'Longest sentence').highlight?.spans).toHaveLength(1);
+    expect(stat(sentenceStats, 'Average length').value).toBe('4');
+    expect(stat(sentenceStats, 'Median length').value).toBe('4');
+    expect(
+      stat(sentenceStats, 'Longest sentence').highlight?.spans,
+    ).toHaveLength(1);
   });
 
   it('finds runs of similar-length sentences', () => {
     const text =
       'The cat sat down. The dog ran off. The bird flew away. Then, after a very long pause, everyone in the room laughed together.';
-    expect(stat(report(text).rhythm, 'Monotonous runs').value).toBe('1');
+    expect(stat(report(text).sentenceStats, 'Monotonous runs').value).toBe('1');
   });
 });
 
