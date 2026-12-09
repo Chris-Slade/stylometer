@@ -20,6 +20,22 @@ export const Route = createRootRoute({
       },
       { title: 'Stylometer' },
     ],
+    links: [
+      {
+        rel: 'icon',
+        href: `${import.meta.env.BASE_URL}favicon.ico`,
+        sizes: '32x32',
+      },
+      {
+        rel: 'icon',
+        href: `${import.meta.env.BASE_URL}favicon.svg`,
+        type: 'image/svg+xml',
+      },
+      {
+        rel: 'apple-touch-icon',
+        href: `${import.meta.env.BASE_URL}apple-touch-icon.png`,
+      },
+    ],
   }),
   shellComponent: RootDocument,
 });
