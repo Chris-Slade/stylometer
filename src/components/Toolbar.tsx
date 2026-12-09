@@ -3,13 +3,11 @@ import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import SettingsBrightnessOutlined from '@mui/icons-material/SettingsBrightnessOutlined';
 import {
   Box,
-  Button,
   Checkbox,
   FormControl,
   InputLabel,
   ListItemIcon,
   ListItemText,
-  Menu,
   MenuItem,
   Select,
   ToggleButton,
@@ -18,7 +16,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useColorScheme } from '@mui/material/styles';
-import { useId, useState, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 import {
   FONT_LABELS,
@@ -28,7 +26,7 @@ import {
   ROLE_LABELS,
   measureLabel,
 } from '#/content/labels';
-import { FUNCTION_ROLES } from '#/parser/types';
+import { FUNCTION_ROLES, type FunctionRole } from '#/parser/types';
 import { useAppStore } from '#/state/appStore';
 import { FONT_SIZES } from '#/state/settings';
 import type {
@@ -84,39 +82,53 @@ function OptionSelect<T extends string | number>({
   );
 }
 
-function MenuButton({
-  label,
-  children,
-}: {
-  label: string;
-  children: (close: () => void) => ReactNode;
-}) {
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+function VisibleRolesSelect() {
+  const visibleRoles = useAppStore((state) => state.settings.visibleRoles);
+  const updateSettings = useAppStore((state) => state.updateSettings);
+  const id = useId();
   return (
-    <>
-      <Button
-        size="small"
-        variant="outlined"
-        color="inherit"
-        onClick={(event) => setAnchor(event.currentTarget)}
-        sx={{
-          borderColor: 'divider',
-          fontSize: '0.8125rem',
-          py: 0.25,
-          whiteSpace: 'nowrap',
+    <FormControl size="small" sx={{ minWidth: 120, flexShrink: 0 }}>
+      <InputLabel id={id} shrink sx={{ bgcolor: 'background.default' }}>
+        Visible words
+      </InputLabel>
+      <Select<FunctionRole[]>
+        multiple
+        notched
+        labelId={id}
+        label="Visible words"
+        value={[...visibleRoles]}
+        onChange={(event) => {
+          const selected = event.target.value as FunctionRole[];
+          updateSettings({
+            visibleRoles: FUNCTION_ROLES.filter((role) =>
+              selected.includes(role),
+            ),
+          });
         }}
+        renderValue={(selected) =>
+          selected.length === FUNCTION_ROLES.length
+            ? 'All'
+            : `${selected.length} of ${FUNCTION_ROLES.length}`
+        }
+        displayEmpty
+        MenuProps={{ transitionDuration: 0 }}
+        sx={{ fontSize: '0.8125rem', '& .MuiSelect-select': { py: 0.5 } }}
       >
-        {label}
-      </Button>
-      <Menu
-        anchorEl={anchor}
-        open={!!anchor}
-        onClose={() => setAnchor(null)}
-        transitionDuration={0}
-      >
-        {children(() => setAnchor(null))}
-      </Menu>
-    </>
+        {FUNCTION_ROLES.map((role) => (
+          <MenuItem key={role} value={role} dense>
+            <ListItemIcon>
+              <Checkbox
+                edge="start"
+                size="small"
+                checked={visibleRoles.includes(role)}
+                tabIndex={-1}
+              />
+            </ListItemIcon>
+            <ListItemText>{ROLE_LABELS[role]}</ListItemText>
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
 
@@ -155,7 +167,6 @@ function ColorSchemeToggle() {
 export function Toolbar() {
   const settings = useAppStore((state) => state.settings);
   const updateSettings = useAppStore((state) => state.updateSettings);
-  const hiddenCount = FUNCTION_ROLES.length - settings.visibleRoles.length;
 
   return (
     <Box
@@ -203,63 +214,14 @@ export function Toolbar() {
         getLabel={(redaction) => REDACTION_LABELS[redaction]}
         onChange={(redaction) => updateSettings({ redaction })}
       />
-      <MenuButton
-        label={
-          hiddenCount === 0
-            ? 'Visible words'
-            : `Visible words (${FUNCTION_ROLES.length - hiddenCount})`
-        }
-      >
-        {() =>
-          FUNCTION_ROLES.map((role) => {
-            const checked = settings.visibleRoles.includes(role);
-            return (
-              <MenuItem
-                key={role}
-                dense
-                onClick={() =>
-                  updateSettings({
-                    visibleRoles: checked
-                      ? settings.visibleRoles.filter((r) => r !== role)
-                      : FUNCTION_ROLES.filter(
-                          (r) =>
-                            r === role || settings.visibleRoles.includes(r),
-                        ),
-                  })
-                }
-              >
-                <ListItemIcon>
-                  <Checkbox
-                    edge="start"
-                    size="small"
-                    checked={checked}
-                    tabIndex={-1}
-                    disableRipple
-                  />
-                </ListItemIcon>
-                <ListItemText>{ROLE_LABELS[role]}</ListItemText>
-              </MenuItem>
-            );
-          })
-        }
-      </MenuButton>
-      <MenuButton label={measureLabel(settings.measure)}>
-        {(close) =>
-          MEASURES.map((measure) => (
-            <MenuItem
-              key={measure}
-              dense
-              selected={settings.measure === measure}
-              onClick={() => {
-                updateSettings({ measure });
-                close();
-              }}
-            >
-              {measureLabel(measure)}
-            </MenuItem>
-          ))
-        }
-      </MenuButton>
+      <VisibleRolesSelect />
+      <OptionSelect<Measure>
+        label="Text width"
+        value={settings.measure}
+        options={MEASURES}
+        getLabel={measureLabel}
+        onChange={(measure) => updateSettings({ measure })}
+      />
       <OptionSelect<FontChoice>
         label="Typeface"
         value={settings.font}

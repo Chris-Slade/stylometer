@@ -139,7 +139,17 @@ export const theme = createTheme({
   typography: { fontFamily: SANS_STACK, button: { textTransform: 'none' } },
   shape: { borderRadius: 4 },
   components: {
-    MuiButtonBase: { defaultProps: { disableRipple: true } },
+    MuiButtonBase: {
+      defaultProps: { disableRipple: true },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${theme.vars!.palette.primary.main}`,
+            outlineOffset: -2,
+          },
+        }),
+      },
+    },
     MuiPaper: { defaultProps: { elevation: 0 } },
     MuiTooltip: { defaultProps: { disableInteractive: true } },
   },
