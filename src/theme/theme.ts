@@ -18,9 +18,11 @@ export interface StructurePalette {
 declare module '@mui/material/styles' {
   interface Palette {
     structure: StructurePalette;
+    logo: string;
   }
   interface PaletteOptions {
     structure?: StructurePalette;
+    logo?: string;
   }
 }
 
@@ -120,6 +122,7 @@ export const theme = createTheme({
         divider: '#e3e3df',
         primary: { main: '#3a5f8a' },
         structure: light,
+        logo: '#c9803a',
       },
     },
     dark: {
@@ -129,6 +132,7 @@ export const theme = createTheme({
         divider: '#2f2f2d',
         primary: { main: '#8fb2d9' },
         structure: dark,
+        logo: '#c9803a',
       },
     },
   },

@@ -39,6 +39,8 @@ import type {
   Redaction,
 } from '#/state/settings';
 
+import { Logo } from './Logo';
+
 function keysOf<T extends string>(record: Record<T, unknown>): T[] {
   return Object.keys(record) as T[];
 }
@@ -170,8 +172,19 @@ export function Toolbar() {
     >
       <Typography
         component="h1"
-        sx={{ fontWeight: 600, fontSize: '1rem', mr: 1 }}
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
+          fontWeight: 600,
+          fontSize: '1rem',
+          mr: 1,
+        }}
       >
+        <Logo
+          aria-hidden
+          sx={{ color: (theme) => theme.vars!.palette.logo, fontSize: 28 }}
+        />
         Stylometer
       </Typography>
       <OptionSelect<View>
