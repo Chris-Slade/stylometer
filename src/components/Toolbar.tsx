@@ -63,7 +63,9 @@ function OptionSelect<T extends string | number>({
   const id = useId();
   return (
     <FormControl size="small" sx={{ minWidth: 120, flexShrink: 0 }}>
-      <InputLabel id={id}>{label}</InputLabel>
+      <InputLabel id={id} sx={{ bgcolor: 'background.default' }}>
+        {label}
+      </InputLabel>
       <Select<T>
         labelId={id}
         label={label}
