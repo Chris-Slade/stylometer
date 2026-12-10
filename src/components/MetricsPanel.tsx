@@ -339,7 +339,9 @@ function Histogram({
 export function MetricsPanel() {
   const settled = useAppStore((state) => state.settled);
   const analyzing = useAppStore((state) => !state.live.complete);
-  const selection = useAppStore((state) => state.selection);
+  const selection = useAppStore(({ selection }) =>
+    selection.end > selection.start ? selection : null,
+  );
   const metricsOpen = useAppStore((state) => state.metricsOpen);
   const setMetricsOpen = useAppStore((state) => state.setMetricsOpen);
   const toggleHighlight = useAppStore((state) => state.toggleHighlight);

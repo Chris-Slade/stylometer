@@ -13,10 +13,8 @@ export function useLinkStyles(
   showCursor: boolean,
 ): (theme: Theme) => CSSObject {
   const hover = useAppStore((state) => state.hover);
-  const selection = useAppStore((state) => state.selection);
-  const cursorSentence = useMemo(
-    () => (showCursor ? sentenceAt(doc, selection.start)?.key : undefined),
-    [doc, selection.start, showCursor],
+  const cursorSentence = useAppStore((state) =>
+    showCursor ? sentenceAt(doc, state.selection.start)?.key : undefined,
   );
 
   return useMemo(

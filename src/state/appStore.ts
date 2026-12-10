@@ -71,7 +71,11 @@ export const useAppStore = create<AppState>()((set, get) => {
     },
     updateSettings: (patch) =>
       set((state) => ({ settings: { ...state.settings, ...patch } })),
-    setSelection: (selection) => set({ selection }),
+    setSelection: (selection) => {
+      const current = get().selection;
+      if (current.start !== selection.start || current.end !== selection.end)
+        set({ selection });
+    },
     toggleHighlight: (highlight) =>
       set((state) => ({
         highlight: state.highlight?.id === highlight.id ? null : highlight,
