@@ -5,7 +5,7 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   fmt: {
-    ignorePatterns: ['src/routeTree.gen.ts'],
+    ignorePatterns: ['src/routeTree.gen.ts', 'src/test/pins/**'],
     arrowParens: 'always',
     printWidth: 80,
     semi: true,
@@ -22,7 +22,7 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts?(x)'],
   },
   resolve: { tsconfigPaths: true },
   worker: { format: 'es' },

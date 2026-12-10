@@ -1,0 +1,217 @@
+{
+  "rhythm:shortest": [
+    4,
+    3,
+    "940b90d9e4687f75"
+  ],
+  "rhythm:longest": [
+    31,
+    30,
+    "e4bab8a91d65d04b"
+  ],
+  "rhythm:runs": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "syntax:dependent": [
+    57,
+    47,
+    "3265b1e6b5fc9536"
+  ],
+  "syntax:passive": [
+    3,
+    2,
+    "9e4060e5e15e0b4e"
+  ],
+  "diction:ly": [
+    1,
+    0,
+    "61f040e683c82a60"
+  ],
+  "diction:filler": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "diction:nominalizations": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "type:simple": [
+    50,
+    45,
+    "f1a3ea86fbdd5c57"
+  ],
+  "type:compound": [
+    17,
+    16,
+    "eebb5abcf8eda7c2"
+  ],
+  "type:complex": [
+    105,
+    100,
+    "d2b400c625863547"
+  ],
+  "type:compound-complex": [
+    47,
+    45,
+    "87da3302ca4303b4"
+  ],
+  "placement:fronted": [
+    9,
+    8,
+    "7677d238daa3fd89"
+  ],
+  "placement:medial": [
+    12,
+    10,
+    "e0363bd22b6945d2"
+  ],
+  "placement:trailing": [
+    19,
+    16,
+    "03dd8a2479ec2bb6"
+  ],
+  "opener:subject": [
+    14,
+    3,
+    "1d28362290e0b9fb"
+  ],
+  "opener:subordinate": [
+    9,
+    8,
+    "7677d238daa3fd89"
+  ],
+  "opener:verb": [
+    1,
+    0,
+    "bec11b3e15ea8196"
+  ],
+  "pos:noun": [
+    34,
+    0,
+    "0d2d30532c8c733d"
+  ],
+  "pos:verb": [
+    48,
+    0,
+    "a16a7a7e599657ff"
+  ],
+  "pos:adj": [
+    10,
+    0,
+    "8fd5b03edf38099b"
+  ],
+  "pos:adv": [
+    11,
+    0,
+    "32c01b893d42d5d2"
+  ],
+  "pos:pron": [
+    25,
+    0,
+    "be183ec31e0fdd1f"
+  ],
+  "pos:det": [
+    26,
+    0,
+    "2edfb3b5d9b2fc97"
+  ],
+  "pos:adp": [
+    19,
+    0,
+    "b360f655cd7c59d6"
+  ],
+  "pos:conj": [
+    9,
+    0,
+    "6a2ab74834a9fdb9"
+  ],
+  "pos:num": [
+    2,
+    0,
+    "2c8640e2a3cf5018"
+  ],
+  "pos:other": [
+    5,
+    0,
+    "fb132ee7492a0997"
+  ],
+  "histogram:sentence:0-4": [
+    9,
+    7,
+    "3778e467be9e0f60"
+  ],
+  "histogram:sentence:5-9": [
+    25,
+    22,
+    "34efd9aff201989f"
+  ],
+  "histogram:sentence:10-14": [
+    50,
+    47,
+    "fc1a1f974e131094"
+  ],
+  "histogram:sentence:15-19": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:sentence:20-24": [
+    76,
+    73,
+    "51f1eb060afc1900"
+  ],
+  "histogram:sentence:25-29": [
+    59,
+    57,
+    "a1b2eb1722906aad"
+  ],
+  "histogram:paragraph:20-24": [
+    26,
+    24,
+    "0078b09b3bc93f6f"
+  ],
+  "histogram:paragraph:25-29": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:paragraph:30-34": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:paragraph:35-39": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:paragraph:40-44": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:paragraph:45-49": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:paragraph:50-54": [
+    121,
+    114,
+    "78c3b56007378b59"
+  ],
+  "histogram:paragraph:55-59": [
+    0,
+    0,
+    "156c645554e90e46"
+  ],
+  "histogram:paragraph:60-64": [
+    72,
+    68,
+    "00bc6d5e28b82957"
+  ]
+}

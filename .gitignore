@@ -15,3 +15,6 @@ todos.json
 !.vscode/settings.json
 !.vscode/extensions.json
 .vite-hooks/_
+
+# Local text corpus for pinning tests and benchmarks, with its pins and baselines
+corpus/

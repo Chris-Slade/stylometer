@@ -1,0 +1,245 @@
+{
+  "basics": [
+    [
+      "Words",
+      "54",
+      null,
+      null
+    ],
+    [
+      "Sentences",
+      "3",
+      null,
+      null
+    ],
+    [
+      "Paragraphs",
+      "1",
+      null,
+      null
+    ],
+    [
+      "Characters",
+      "230",
+      "Excluding spaces",
+      null
+    ],
+    [
+      "Reading time",
+      "< 1 min",
+      "At 238 words per minute",
+      null
+    ]
+  ],
+  "sentenceStats": [
+    [
+      "Average length",
+      "18",
+      "Words per sentence",
+      null
+    ],
+    [
+      "Median length",
+      "23",
+      "Median words per sentence.",
+      null
+    ],
+    [
+      "Variation in length",
+      "10.8",
+      "Standard deviation of words per sentence",
+      null
+    ],
+    [
+      "Shortest sentence",
+      "3",
+      "Shortest sentence by word count.",
+      1
+    ],
+    [
+      "Longest sentence",
+      "28",
+      "Longest sentence by word count.",
+      1
+    ],
+    [
+      "Monotonous runs",
+      "0",
+      "Stretches of 3+ consecutive sentences whose lengths differ by at most 3 words",
+      0
+    ]
+  ],
+  "syntax": [
+    [
+      "Clauses per sentence",
+      "2",
+      null,
+      null
+    ],
+    [
+      "Dependent clauses",
+      "2",
+      "Adverbial, relative, complement, and nonfinite clauses",
+      2
+    ],
+    [
+      "Passive voice",
+      "0%",
+      "0 passive verb phrases; share of sentences containing one",
+      0
+    ]
+  ],
+  "diction": [
+    [
+      "Average word length",
+      "4.1",
+      "Letters per word",
+      null
+    ],
+    [
+      "Lexical diversity",
+      "54",
+      "MTLD; higher means a more varied vocabulary. Needs at least 50 words.",
+      null
+    ],
+    [
+      "-ly adverbs",
+      "0",
+      "0 per 100 words",
+      0
+    ],
+    [
+      "Filler and hedge words",
+      "0",
+      "0 per 100 words",
+      0
+    ],
+    [
+      "Nominalizations",
+      "0",
+      "0 per 100 words; nouns formed from verbs or adjectives",
+      0
+    ]
+  ],
+  "sentenceTypes": [
+    [
+      "simple",
+      1,
+      "0.3333",
+      1
+    ],
+    [
+      "complex",
+      1,
+      "0.3333",
+      1
+    ],
+    [
+      "compound-complex",
+      1,
+      "0.3333",
+      1
+    ]
+  ],
+  "placement": [],
+  "openers": [
+    [
+      "subject",
+      3,
+      "1.0000",
+      3
+    ]
+  ],
+  "repeated": [],
+  "partsOfSpeech": [
+    [
+      "noun",
+      11,
+      "0.2037",
+      11
+    ],
+    [
+      "verb",
+      8,
+      "0.1481",
+      8
+    ],
+    [
+      "adj",
+      8,
+      "0.1481",
+      8
+    ],
+    [
+      "adv",
+      4,
+      "0.0741",
+      4
+    ],
+    [
+      "pron",
+      5,
+      "0.0926",
+      5
+    ],
+    [
+      "det",
+      10,
+      "0.1852",
+      10
+    ],
+    [
+      "adp",
+      4,
+      "0.0741",
+      4
+    ],
+    [
+      "conj",
+      3,
+      "0.0556",
+      3
+    ],
+    [
+      "num",
+      1,
+      "0.0185",
+      1
+    ]
+  ],
+  "sentenceHistogram": [
+    [
+      "0–4",
+      1
+    ],
+    [
+      "5–9",
+      0
+    ],
+    [
+      "10–14",
+      0
+    ],
+    [
+      "15–19",
+      0
+    ],
+    [
+      "20–24",
+      1
+    ],
+    [
+      "25–29",
+      1
+    ]
+  ],
+  "paragraphHistogram": [
+    [
+      "54",
+      1
+    ]
+  ],
+  "sentenceLengths": "3fe16e216597af9f",
+  "paragraphLengths": "236152a2723c2cb6",
+  "all": "e640b4de17db001c"
+}

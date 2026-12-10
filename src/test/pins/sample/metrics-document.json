@@ -1,0 +1,320 @@
+{
+  "basics": [
+    [
+      "Words",
+      "189",
+      null,
+      null
+    ],
+    [
+      "Sentences",
+      "13",
+      null,
+      null
+    ],
+    [
+      "Paragraphs",
+      "4",
+      null,
+      null
+    ],
+    [
+      "Characters",
+      "823",
+      "Excluding spaces",
+      null
+    ],
+    [
+      "Reading time",
+      "< 1 min",
+      "At 238 words per minute",
+      null
+    ]
+  ],
+  "sentenceStats": [
+    [
+      "Average length",
+      "14.5",
+      "Words per sentence",
+      null
+    ],
+    [
+      "Median length",
+      "14",
+      "Median words per sentence.",
+      null
+    ],
+    [
+      "Variation in length",
+      "8.3",
+      "Standard deviation of words per sentence",
+      null
+    ],
+    [
+      "Shortest sentence",
+      "3",
+      "Shortest sentence by word count.",
+      1
+    ],
+    [
+      "Longest sentence",
+      "28",
+      "Longest sentence by word count.",
+      1
+    ],
+    [
+      "Monotonous runs",
+      "0",
+      "Stretches of 3+ consecutive sentences whose lengths differ by at most 3 words",
+      0
+    ]
+  ],
+  "syntax": [
+    [
+      "Clauses per sentence",
+      "2.2",
+      null,
+      null
+    ],
+    [
+      "Dependent clauses",
+      "13",
+      "Adverbial, relative, complement, and nonfinite clauses",
+      13
+    ],
+    [
+      "Passive voice",
+      "7.7%",
+      "1 passive verb phrases; share of sentences containing one",
+      1
+    ]
+  ],
+  "diction": [
+    [
+      "Average word length",
+      "4.2",
+      "Letters per word",
+      null
+    ],
+    [
+      "Lexical diversity",
+      "100",
+      "MTLD; higher means a more varied vocabulary. Needs at least 50 words.",
+      null
+    ],
+    [
+      "-ly adverbs",
+      "1",
+      "0.5 per 100 words",
+      1
+    ],
+    [
+      "Filler and hedge words",
+      "0",
+      "0 per 100 words",
+      0
+    ],
+    [
+      "Nominalizations",
+      "0",
+      "0 per 100 words; nouns formed from verbs or adjectives",
+      0
+    ]
+  ],
+  "sentenceTypes": [
+    [
+      "simple",
+      5,
+      "0.3846",
+      5
+    ],
+    [
+      "compound",
+      1,
+      "0.0769",
+      1
+    ],
+    [
+      "complex",
+      5,
+      "0.3846",
+      5
+    ],
+    [
+      "compound-complex",
+      2,
+      "0.1538",
+      2
+    ]
+  ],
+  "placement": [
+    [
+      "fronted",
+      1,
+      "0.1250",
+      1
+    ],
+    [
+      "medial",
+      2,
+      "0.2500",
+      2
+    ],
+    [
+      "trailing",
+      5,
+      "0.6250",
+      5
+    ]
+  ],
+  "openers": [
+    [
+      "subject",
+      11,
+      "0.8462",
+      11
+    ],
+    [
+      "subordinate",
+      1,
+      "0.0769",
+      1
+    ],
+    [
+      "verb",
+      1,
+      "0.0769",
+      1
+    ]
+  ],
+  "repeated": [],
+  "partsOfSpeech": [
+    [
+      "noun",
+      34,
+      "0.1799",
+      34
+    ],
+    [
+      "verb",
+      48,
+      "0.2540",
+      48
+    ],
+    [
+      "adj",
+      10,
+      "0.0529",
+      10
+    ],
+    [
+      "adv",
+      11,
+      "0.0582",
+      11
+    ],
+    [
+      "pron",
+      25,
+      "0.1323",
+      25
+    ],
+    [
+      "det",
+      26,
+      "0.1376",
+      26
+    ],
+    [
+      "adp",
+      19,
+      "0.1005",
+      19
+    ],
+    [
+      "conj",
+      9,
+      "0.0476",
+      9
+    ],
+    [
+      "num",
+      2,
+      "0.0106",
+      2
+    ],
+    [
+      "other",
+      5,
+      "0.0265",
+      5
+    ]
+  ],
+  "sentenceHistogram": [
+    [
+      "0–4",
+      2
+    ],
+    [
+      "5–9",
+      3
+    ],
+    [
+      "10–14",
+      3
+    ],
+    [
+      "15–19",
+      0
+    ],
+    [
+      "20–24",
+      3
+    ],
+    [
+      "25–29",
+      2
+    ]
+  ],
+  "paragraphHistogram": [
+    [
+      "20–24",
+      1
+    ],
+    [
+      "25–29",
+      0
+    ],
+    [
+      "30–34",
+      0
+    ],
+    [
+      "35–39",
+      0
+    ],
+    [
+      "40–44",
+      0
+    ],
+    [
+      "45–49",
+      0
+    ],
+    [
+      "50–54",
+      2
+    ],
+    [
+      "55–59",
+      0
+    ],
+    [
+      "60–64",
+      1
+    ]
+  ],
+  "sentenceLengths": "cb525abafe500c61",
+  "paragraphLengths": "5cb38613c1bc5c37",
+  "all": "b224aa27aaf304b2"
+}

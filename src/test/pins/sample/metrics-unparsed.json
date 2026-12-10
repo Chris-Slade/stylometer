@@ -1,0 +1,134 @@
+{
+  "basics": [
+    [
+      "Words",
+      "0",
+      null,
+      null
+    ],
+    [
+      "Sentences",
+      "0",
+      null,
+      null
+    ],
+    [
+      "Paragraphs",
+      "0",
+      null,
+      null
+    ],
+    [
+      "Characters",
+      "0",
+      "Excluding spaces",
+      null
+    ],
+    [
+      "Reading time",
+      "—",
+      "At 238 words per minute",
+      null
+    ]
+  ],
+  "sentenceStats": [
+    [
+      "Average length",
+      "—",
+      "Words per sentence",
+      null
+    ],
+    [
+      "Median length",
+      "—",
+      "Median words per sentence.",
+      null
+    ],
+    [
+      "Variation in length",
+      "—",
+      "Standard deviation of words per sentence",
+      null
+    ],
+    [
+      "Shortest sentence",
+      "—",
+      "Shortest sentence by word count.",
+      null
+    ],
+    [
+      "Longest sentence",
+      "—",
+      "Longest sentence by word count.",
+      null
+    ],
+    [
+      "Monotonous runs",
+      "0",
+      "Stretches of 3+ consecutive sentences whose lengths differ by at most 3 words",
+      0
+    ]
+  ],
+  "syntax": [
+    [
+      "Clauses per sentence",
+      "—",
+      null,
+      null
+    ],
+    [
+      "Dependent clauses",
+      "0",
+      "Adverbial, relative, complement, and nonfinite clauses",
+      0
+    ],
+    [
+      "Passive voice",
+      "—",
+      "0 passive verb phrases; share of sentences containing one",
+      0
+    ]
+  ],
+  "diction": [
+    [
+      "Average word length",
+      "—",
+      "Letters per word",
+      null
+    ],
+    [
+      "Lexical diversity",
+      "—",
+      "MTLD; higher means a more varied vocabulary. Needs at least 50 words.",
+      null
+    ],
+    [
+      "-ly adverbs",
+      "0",
+      "— per 100 words",
+      0
+    ],
+    [
+      "Filler and hedge words",
+      "0",
+      "— per 100 words",
+      0
+    ],
+    [
+      "Nominalizations",
+      "0",
+      "— per 100 words; nouns formed from verbs or adjectives",
+      0
+    ]
+  ],
+  "sentenceTypes": [],
+  "placement": [],
+  "openers": [],
+  "repeated": [],
+  "partsOfSpeech": [],
+  "sentenceHistogram": [],
+  "paragraphHistogram": [],
+  "sentenceLengths": "4f53cda18c2baa0c",
+  "paragraphLengths": "4f53cda18c2baa0c",
+  "all": "d3fbf3d73ef883f3"
+}

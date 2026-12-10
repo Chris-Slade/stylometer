@@ -1,0 +1,2255 @@
+[
+  [
+    "The ferry left at six, and by the time it cleared the breakwater the town had already shrunk to a handful of lights. Nobody on deck spoke. Because the wind had turned during the night, the crossing would take longer than the schedule promised, though none of the regulars seemed to mind.",
+    {
+      "sentences": [
+        {
+          "start": 0,
+          "end": 116,
+          "tokens": [
+            {
+              "text": "The",
+              "start": 0,
+              "end": 3,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "ferry",
+              "start": 4,
+              "end": 9,
+              "pos": "NOUN",
+              "lemma": "ferry",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "left",
+              "start": 10,
+              "end": 14,
+              "pos": "VERB",
+              "lemma": "leave",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "at",
+              "start": 15,
+              "end": 17,
+              "pos": "ADP",
+              "lemma": "at",
+              "clause": 0,
+              "phrase": 2,
+              "role": "preposition"
+            },
+            {
+              "text": "six",
+              "start": 18,
+              "end": 21,
+              "pos": "NUM",
+              "lemma": "six",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": ",",
+              "start": 21,
+              "end": 22,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "and",
+              "start": 23,
+              "end": 26,
+              "pos": "CCONJ",
+              "lemma": "and",
+              "clause": 0,
+              "role": "coordinator"
+            },
+            {
+              "text": "by",
+              "start": 27,
+              "end": 29,
+              "pos": "ADP",
+              "lemma": "by",
+              "clause": 0,
+              "phrase": 3,
+              "role": "preposition"
+            },
+            {
+              "text": "the",
+              "start": 30,
+              "end": 33,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "time",
+              "start": 34,
+              "end": 38,
+              "pos": "NOUN",
+              "lemma": "time",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "it",
+              "start": 39,
+              "end": 41,
+              "pos": "PRON",
+              "lemma": "it",
+              "clause": 0,
+              "phrase": 4
+            },
+            {
+              "text": "cleared",
+              "start": 42,
+              "end": 49,
+              "pos": "VERB",
+              "lemma": "clear",
+              "clause": 0,
+              "phrase": 5
+            },
+            {
+              "text": "the",
+              "start": 50,
+              "end": 53,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 6
+            },
+            {
+              "text": "breakwater",
+              "start": 54,
+              "end": 64,
+              "pos": "NOUN",
+              "lemma": "breakwater",
+              "clause": 0,
+              "phrase": 6
+            },
+            {
+              "text": "the",
+              "start": 65,
+              "end": 68,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 7
+            },
+            {
+              "text": "town",
+              "start": 69,
+              "end": 73,
+              "pos": "NOUN",
+              "lemma": "town",
+              "clause": 0,
+              "phrase": 7
+            },
+            {
+              "text": "had",
+              "start": 74,
+              "end": 77,
+              "pos": "AUX",
+              "lemma": "have",
+              "clause": 0,
+              "phrase": 8
+            },
+            {
+              "text": "already",
+              "start": 78,
+              "end": 85,
+              "pos": "ADV",
+              "lemma": "already",
+              "clause": 0,
+              "phrase": 8
+            },
+            {
+              "text": "shrunk",
+              "start": 86,
+              "end": 92,
+              "pos": "VERB",
+              "lemma": "shrink",
+              "clause": 0,
+              "phrase": 8
+            },
+            {
+              "text": "to",
+              "start": 93,
+              "end": 95,
+              "pos": "ADP",
+              "lemma": "to",
+              "clause": 0,
+              "phrase": 9,
+              "role": "preposition"
+            },
+            {
+              "text": "a",
+              "start": 96,
+              "end": 97,
+              "pos": "DET",
+              "lemma": "a",
+              "clause": 0,
+              "phrase": 9
+            },
+            {
+              "text": "handful",
+              "start": 98,
+              "end": 105,
+              "pos": "NOUN",
+              "lemma": "handful",
+              "clause": 0,
+              "phrase": 9
+            },
+            {
+              "text": "of",
+              "start": 106,
+              "end": 108,
+              "pos": "ADP",
+              "lemma": "of",
+              "clause": 0,
+              "phrase": 10,
+              "role": "preposition"
+            },
+            {
+              "text": "lights",
+              "start": 109,
+              "end": 115,
+              "pos": "NOUN",
+              "lemma": "light",
+              "clause": 0,
+              "phrase": 10
+            },
+            {
+              "text": ".",
+              "start": 115,
+              "end": 116,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 2,
+              "start": 0,
+              "end": 9
+            },
+            {
+              "type": "VP",
+              "tokenStart": 2,
+              "tokenEnd": 3,
+              "start": 10,
+              "end": 14,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "PP",
+              "tokenStart": 3,
+              "tokenEnd": 5,
+              "start": 15,
+              "end": 21
+            },
+            {
+              "type": "PP",
+              "tokenStart": 7,
+              "tokenEnd": 10,
+              "start": 27,
+              "end": 38
+            },
+            {
+              "type": "NP",
+              "tokenStart": 10,
+              "tokenEnd": 11,
+              "start": 39,
+              "end": 41
+            },
+            {
+              "type": "VP",
+              "tokenStart": 11,
+              "tokenEnd": 12,
+              "start": 42,
+              "end": 49,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 12,
+              "tokenEnd": 14,
+              "start": 50,
+              "end": 64
+            },
+            {
+              "type": "NP",
+              "tokenStart": 14,
+              "tokenEnd": 16,
+              "start": 65,
+              "end": 73
+            },
+            {
+              "type": "VP",
+              "tokenStart": 16,
+              "tokenEnd": 19,
+              "start": 74,
+              "end": 92,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "PP",
+              "tokenStart": 19,
+              "tokenEnd": 22,
+              "start": 93,
+              "end": 105
+            },
+            {
+              "type": "PP",
+              "tokenStart": 22,
+              "tokenEnd": 24,
+              "start": 106,
+              "end": 115
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 25,
+              "start": 0,
+              "end": 116
+            }
+          ],
+          "type": "simple"
+        },
+        {
+          "start": 117,
+          "end": 138,
+          "tokens": [
+            {
+              "text": "Nobody",
+              "start": 117,
+              "end": 123,
+              "pos": "PRON",
+              "lemma": "nobody",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "on",
+              "start": 124,
+              "end": 126,
+              "pos": "ADP",
+              "lemma": "on",
+              "clause": 0,
+              "phrase": 1,
+              "role": "preposition"
+            },
+            {
+              "text": "deck",
+              "start": 127,
+              "end": 131,
+              "pos": "NOUN",
+              "lemma": "deck",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "spoke",
+              "start": 132,
+              "end": 137,
+              "pos": "VERB",
+              "lemma": "speak",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": ".",
+              "start": 137,
+              "end": 138,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 1,
+              "start": 117,
+              "end": 123
+            },
+            {
+              "type": "PP",
+              "tokenStart": 1,
+              "tokenEnd": 3,
+              "start": 124,
+              "end": 131
+            },
+            {
+              "type": "VP",
+              "tokenStart": 3,
+              "tokenEnd": 4,
+              "start": 132,
+              "end": 137,
+              "finite": true,
+              "passive": false
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 5,
+              "start": 117,
+              "end": 138
+            }
+          ],
+          "type": "simple"
+        },
+        {
+          "start": 139,
+          "end": 287,
+          "tokens": [
+            {
+              "text": "Because",
+              "start": 139,
+              "end": 146,
+              "pos": "SCONJ",
+              "lemma": "because",
+              "role": "subordinator",
+              "clause": 0
+            },
+            {
+              "text": "the",
+              "start": 147,
+              "end": 150,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "wind",
+              "start": 151,
+              "end": 155,
+              "pos": "NOUN",
+              "lemma": "wind",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "had",
+              "start": 156,
+              "end": 159,
+              "pos": "AUX",
+              "lemma": "have",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "turned",
+              "start": 160,
+              "end": 166,
+              "pos": "VERB",
+              "lemma": "turn",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "during",
+              "start": 167,
+              "end": 173,
+              "pos": "ADP",
+              "lemma": "during",
+              "clause": 0,
+              "phrase": 2,
+              "role": "preposition"
+            },
+            {
+              "text": "the",
+              "start": 174,
+              "end": 177,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": "night",
+              "start": 178,
+              "end": 183,
+              "pos": "NOUN",
+              "lemma": "night",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": ",",
+              "start": 183,
+              "end": 184,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "the",
+              "start": 185,
+              "end": 188,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 1,
+              "phrase": 3
+            },
+            {
+              "text": "crossing",
+              "start": 189,
+              "end": 197,
+              "pos": "NOUN",
+              "lemma": "crossing",
+              "clause": 1,
+              "phrase": 3
+            },
+            {
+              "text": "would",
+              "start": 198,
+              "end": 203,
+              "pos": "AUX",
+              "lemma": "would",
+              "clause": 1,
+              "phrase": 4
+            },
+            {
+              "text": "take",
+              "start": 204,
+              "end": 208,
+              "pos": "VERB",
+              "lemma": "take",
+              "clause": 1,
+              "phrase": 4
+            },
+            {
+              "text": "longer",
+              "start": 209,
+              "end": 215,
+              "pos": "ADV",
+              "lemma": "longer",
+              "clause": 1,
+              "phrase": 5
+            },
+            {
+              "text": "than",
+              "start": 216,
+              "end": 220,
+              "pos": "ADP",
+              "lemma": "than",
+              "clause": 1,
+              "phrase": 6,
+              "role": "preposition"
+            },
+            {
+              "text": "the",
+              "start": 221,
+              "end": 224,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 1,
+              "phrase": 6
+            },
+            {
+              "text": "schedule",
+              "start": 225,
+              "end": 233,
+              "pos": "NOUN",
+              "lemma": "schedule",
+              "clause": 1,
+              "phrase": 6
+            },
+            {
+              "text": "promised",
+              "start": 234,
+              "end": 242,
+              "pos": "VERB",
+              "lemma": "promise",
+              "clause": 1,
+              "phrase": 7
+            },
+            {
+              "text": ",",
+              "start": 242,
+              "end": 243,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 1,
+              "role": "punctuation"
+            },
+            {
+              "text": "though",
+              "start": 244,
+              "end": 250,
+              "pos": "SCONJ",
+              "lemma": "though",
+              "role": "subordinator",
+              "clause": 2
+            },
+            {
+              "text": "none",
+              "start": 251,
+              "end": 255,
+              "pos": "NOUN",
+              "lemma": "none",
+              "clause": 2,
+              "phrase": 8
+            },
+            {
+              "text": "of",
+              "start": 256,
+              "end": 258,
+              "pos": "ADP",
+              "lemma": "of",
+              "clause": 2,
+              "phrase": 9,
+              "role": "preposition"
+            },
+            {
+              "text": "the",
+              "start": 259,
+              "end": 262,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 2,
+              "phrase": 9
+            },
+            {
+              "text": "regulars",
+              "start": 263,
+              "end": 271,
+              "pos": "NOUN",
+              "lemma": "regular",
+              "clause": 2,
+              "phrase": 9
+            },
+            {
+              "text": "seemed",
+              "start": 272,
+              "end": 278,
+              "pos": "VERB",
+              "lemma": "seem",
+              "clause": 2,
+              "phrase": 10
+            },
+            {
+              "text": "to",
+              "start": 279,
+              "end": 281,
+              "pos": "PART",
+              "lemma": "to",
+              "clause": 3,
+              "phrase": 11
+            },
+            {
+              "text": "mind",
+              "start": 282,
+              "end": 286,
+              "pos": "VERB",
+              "lemma": "mind",
+              "clause": 3,
+              "phrase": 11
+            },
+            {
+              "text": ".",
+              "start": 286,
+              "end": 287,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 1,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 1,
+              "tokenEnd": 3,
+              "start": 147,
+              "end": 155
+            },
+            {
+              "type": "VP",
+              "tokenStart": 3,
+              "tokenEnd": 5,
+              "start": 156,
+              "end": 166,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "PP",
+              "tokenStart": 5,
+              "tokenEnd": 8,
+              "start": 167,
+              "end": 183
+            },
+            {
+              "type": "NP",
+              "tokenStart": 9,
+              "tokenEnd": 11,
+              "start": 185,
+              "end": 197
+            },
+            {
+              "type": "VP",
+              "tokenStart": 11,
+              "tokenEnd": 13,
+              "start": 198,
+              "end": 208,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "AdvP",
+              "tokenStart": 13,
+              "tokenEnd": 14,
+              "start": 209,
+              "end": 215
+            },
+            {
+              "type": "PP",
+              "tokenStart": 14,
+              "tokenEnd": 17,
+              "start": 216,
+              "end": 233
+            },
+            {
+              "type": "VP",
+              "tokenStart": 17,
+              "tokenEnd": 18,
+              "start": 234,
+              "end": 242,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 20,
+              "tokenEnd": 21,
+              "start": 251,
+              "end": 255
+            },
+            {
+              "type": "PP",
+              "tokenStart": 21,
+              "tokenEnd": 24,
+              "start": 256,
+              "end": 271
+            },
+            {
+              "type": "VP",
+              "tokenStart": 24,
+              "tokenEnd": 25,
+              "start": 272,
+              "end": 278,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "VP",
+              "tokenStart": 25,
+              "tokenEnd": 27,
+              "start": 279,
+              "end": 286,
+              "finite": false,
+              "passive": false
+            }
+          ],
+          "clauses": [
+            {
+              "type": "adverbial",
+              "tokenStart": 0,
+              "tokenEnd": 9,
+              "start": 139,
+              "end": 184,
+              "parent": 1,
+              "position": "fronted"
+            },
+            {
+              "type": "independent",
+              "tokenStart": 9,
+              "tokenEnd": 28,
+              "start": 185,
+              "end": 287
+            },
+            {
+              "type": "adverbial",
+              "tokenStart": 19,
+              "tokenEnd": 27,
+              "start": 244,
+              "end": 286,
+              "parent": 1,
+              "position": "trailing"
+            },
+            {
+              "type": "nonfinite",
+              "tokenStart": 25,
+              "tokenEnd": 27,
+              "start": 279,
+              "end": 286,
+              "parent": 2,
+              "position": "trailing"
+            }
+          ],
+          "type": "complex"
+        }
+      ]
+    }
+  ],
+  [
+    "Ada stood at the rail with her collar up. She had made this trip a dozen times, always in summer, when the water was flat and the gulls followed the wake all the way to the island. This was different. The sea that she remembered was blue and patient; the one beneath her now was grey, restless, and full of small white teeth.",
+    {
+      "sentences": [
+        {
+          "start": 0,
+          "end": 41,
+          "tokens": [
+            {
+              "text": "Ada",
+              "start": 0,
+              "end": 3,
+              "pos": "PROPN",
+              "lemma": "ada",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "stood",
+              "start": 4,
+              "end": 9,
+              "pos": "VERB",
+              "lemma": "stand",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "at",
+              "start": 10,
+              "end": 12,
+              "pos": "ADP",
+              "lemma": "at",
+              "clause": 0,
+              "phrase": 2,
+              "role": "preposition"
+            },
+            {
+              "text": "the",
+              "start": 13,
+              "end": 16,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": "rail",
+              "start": 17,
+              "end": 21,
+              "pos": "NOUN",
+              "lemma": "rail",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": "with",
+              "start": 22,
+              "end": 26,
+              "pos": "ADP",
+              "lemma": "with",
+              "clause": 0,
+              "phrase": 3,
+              "role": "preposition"
+            },
+            {
+              "text": "her",
+              "start": 27,
+              "end": 30,
+              "pos": "PRON",
+              "lemma": "her",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "collar",
+              "start": 31,
+              "end": 37,
+              "pos": "NOUN",
+              "lemma": "collar",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "up",
+              "start": 38,
+              "end": 40,
+              "pos": "ADP",
+              "lemma": "up",
+              "clause": 0,
+              "role": "preposition"
+            },
+            {
+              "text": ".",
+              "start": 40,
+              "end": 41,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 1,
+              "start": 0,
+              "end": 3
+            },
+            {
+              "type": "VP",
+              "tokenStart": 1,
+              "tokenEnd": 2,
+              "start": 4,
+              "end": 9,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "PP",
+              "tokenStart": 2,
+              "tokenEnd": 5,
+              "start": 10,
+              "end": 21
+            },
+            {
+              "type": "PP",
+              "tokenStart": 5,
+              "tokenEnd": 8,
+              "start": 22,
+              "end": 37
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 10,
+              "start": 0,
+              "end": 41
+            }
+          ],
+          "type": "simple"
+        },
+        {
+          "start": 42,
+          "end": 180,
+          "tokens": [
+            {
+              "text": "She",
+              "start": 42,
+              "end": 45,
+              "pos": "PRON",
+              "lemma": "she",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "had",
+              "start": 46,
+              "end": 49,
+              "pos": "AUX",
+              "lemma": "have",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "made",
+              "start": 50,
+              "end": 54,
+              "pos": "VERB",
+              "lemma": "make",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "this",
+              "start": 55,
+              "end": 59,
+              "pos": "DET",
+              "lemma": "this",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": "trip",
+              "start": 60,
+              "end": 64,
+              "pos": "NOUN",
+              "lemma": "trip",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": "a",
+              "start": 65,
+              "end": 66,
+              "pos": "DET",
+              "lemma": "a",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "dozen",
+              "start": 67,
+              "end": 72,
+              "pos": "ADJ",
+              "lemma": "dozen",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "times",
+              "start": 73,
+              "end": 78,
+              "pos": "NOUN",
+              "lemma": "time",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": ",",
+              "start": 78,
+              "end": 79,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "always",
+              "start": 80,
+              "end": 86,
+              "pos": "ADV",
+              "lemma": "always",
+              "clause": 0,
+              "phrase": 4
+            },
+            {
+              "text": "in",
+              "start": 87,
+              "end": 89,
+              "pos": "ADP",
+              "lemma": "in",
+              "clause": 0,
+              "phrase": 5,
+              "role": "preposition"
+            },
+            {
+              "text": "summer",
+              "start": 90,
+              "end": 96,
+              "pos": "NOUN",
+              "lemma": "summer",
+              "clause": 0,
+              "phrase": 5
+            },
+            {
+              "text": ",",
+              "start": 96,
+              "end": 97,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "when",
+              "start": 98,
+              "end": 102,
+              "pos": "ADV",
+              "lemma": "when",
+              "role": "relativizer",
+              "clause": 2
+            },
+            {
+              "text": "the",
+              "start": 103,
+              "end": 106,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 2,
+              "phrase": 6
+            },
+            {
+              "text": "water",
+              "start": 107,
+              "end": 112,
+              "pos": "NOUN",
+              "lemma": "water",
+              "clause": 2,
+              "phrase": 6
+            },
+            {
+              "text": "was",
+              "start": 113,
+              "end": 116,
+              "pos": "AUX",
+              "lemma": "be",
+              "clause": 2,
+              "phrase": 7
+            },
+            {
+              "text": "flat",
+              "start": 117,
+              "end": 121,
+              "pos": "ADJ",
+              "lemma": "flat",
+              "clause": 2,
+              "phrase": 8
+            },
+            {
+              "text": "and",
+              "start": 122,
+              "end": 125,
+              "pos": "CCONJ",
+              "lemma": "and",
+              "clause": 2,
+              "role": "coordinator"
+            },
+            {
+              "text": "the",
+              "start": 126,
+              "end": 129,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 1,
+              "phrase": 9
+            },
+            {
+              "text": "gulls",
+              "start": 130,
+              "end": 135,
+              "pos": "NOUN",
+              "lemma": "gull",
+              "clause": 1,
+              "phrase": 9
+            },
+            {
+              "text": "followed",
+              "start": 136,
+              "end": 144,
+              "pos": "VERB",
+              "lemma": "follow",
+              "clause": 1,
+              "phrase": 10
+            },
+            {
+              "text": "the",
+              "start": 145,
+              "end": 148,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 1,
+              "phrase": 11
+            },
+            {
+              "text": "wake",
+              "start": 149,
+              "end": 153,
+              "pos": "NOUN",
+              "lemma": "wake",
+              "clause": 1,
+              "phrase": 11
+            },
+            {
+              "text": "all",
+              "start": 154,
+              "end": 157,
+              "pos": "DET",
+              "lemma": "all",
+              "clause": 1,
+              "phrase": 12
+            },
+            {
+              "text": "the",
+              "start": 158,
+              "end": 161,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 1,
+              "phrase": 12
+            },
+            {
+              "text": "way",
+              "start": 162,
+              "end": 165,
+              "pos": "NOUN",
+              "lemma": "way",
+              "clause": 1,
+              "phrase": 12
+            },
+            {
+              "text": "to",
+              "start": 166,
+              "end": 168,
+              "pos": "ADP",
+              "lemma": "to",
+              "clause": 1,
+              "phrase": 13,
+              "role": "preposition"
+            },
+            {
+              "text": "the",
+              "start": 169,
+              "end": 172,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 1,
+              "phrase": 13
+            },
+            {
+              "text": "island",
+              "start": 173,
+              "end": 179,
+              "pos": "NOUN",
+              "lemma": "island",
+              "clause": 1,
+              "phrase": 13
+            },
+            {
+              "text": ".",
+              "start": 179,
+              "end": 180,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 1,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 1,
+              "start": 42,
+              "end": 45
+            },
+            {
+              "type": "VP",
+              "tokenStart": 1,
+              "tokenEnd": 3,
+              "start": 46,
+              "end": 54,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 3,
+              "tokenEnd": 5,
+              "start": 55,
+              "end": 64
+            },
+            {
+              "type": "NP",
+              "tokenStart": 5,
+              "tokenEnd": 8,
+              "start": 65,
+              "end": 78
+            },
+            {
+              "type": "AdvP",
+              "tokenStart": 9,
+              "tokenEnd": 10,
+              "start": 80,
+              "end": 86
+            },
+            {
+              "type": "PP",
+              "tokenStart": 10,
+              "tokenEnd": 12,
+              "start": 87,
+              "end": 96
+            },
+            {
+              "type": "NP",
+              "tokenStart": 14,
+              "tokenEnd": 16,
+              "start": 103,
+              "end": 112
+            },
+            {
+              "type": "VP",
+              "tokenStart": 16,
+              "tokenEnd": 17,
+              "start": 113,
+              "end": 116,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "AdjP",
+              "tokenStart": 17,
+              "tokenEnd": 18,
+              "start": 117,
+              "end": 121
+            },
+            {
+              "type": "NP",
+              "tokenStart": 19,
+              "tokenEnd": 21,
+              "start": 126,
+              "end": 135
+            },
+            {
+              "type": "VP",
+              "tokenStart": 21,
+              "tokenEnd": 22,
+              "start": 136,
+              "end": 144,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 22,
+              "tokenEnd": 24,
+              "start": 145,
+              "end": 153
+            },
+            {
+              "type": "NP",
+              "tokenStart": 24,
+              "tokenEnd": 27,
+              "start": 154,
+              "end": 165
+            },
+            {
+              "type": "PP",
+              "tokenStart": 27,
+              "tokenEnd": 30,
+              "start": 166,
+              "end": 179
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 13,
+              "start": 42,
+              "end": 97
+            },
+            {
+              "type": "independent",
+              "tokenStart": 13,
+              "tokenEnd": 31,
+              "start": 98,
+              "end": 180
+            },
+            {
+              "type": "relative",
+              "tokenStart": 13,
+              "tokenEnd": 19,
+              "start": 98,
+              "end": 125,
+              "parent": 1,
+              "position": "fronted"
+            }
+          ],
+          "type": "compound-complex"
+        },
+        {
+          "start": 181,
+          "end": 200,
+          "tokens": [
+            {
+              "text": "This",
+              "start": 181,
+              "end": 185,
+              "pos": "PRON",
+              "lemma": "this",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "was",
+              "start": 186,
+              "end": 189,
+              "pos": "AUX",
+              "lemma": "be",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "different",
+              "start": 190,
+              "end": 199,
+              "pos": "ADJ",
+              "lemma": "different",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": ".",
+              "start": 199,
+              "end": 200,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 1,
+              "start": 181,
+              "end": 185
+            },
+            {
+              "type": "VP",
+              "tokenStart": 1,
+              "tokenEnd": 2,
+              "start": 186,
+              "end": 189,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "AdjP",
+              "tokenStart": 2,
+              "tokenEnd": 3,
+              "start": 190,
+              "end": 199
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 4,
+              "start": 181,
+              "end": 200
+            }
+          ],
+          "type": "simple"
+        },
+        {
+          "start": 201,
+          "end": 325,
+          "tokens": [
+            {
+              "text": "The",
+              "start": 201,
+              "end": 204,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "sea",
+              "start": 205,
+              "end": 208,
+              "pos": "NOUN",
+              "lemma": "sea",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "that",
+              "start": 209,
+              "end": 213,
+              "pos": "PRON",
+              "lemma": "that",
+              "role": "relativizer",
+              "clause": 1
+            },
+            {
+              "text": "she",
+              "start": 214,
+              "end": 217,
+              "pos": "PRON",
+              "lemma": "she",
+              "clause": 1,
+              "phrase": 1
+            },
+            {
+              "text": "remembered",
+              "start": 218,
+              "end": 228,
+              "pos": "VERB",
+              "lemma": "remember",
+              "clause": 1,
+              "phrase": 2
+            },
+            {
+              "text": "was",
+              "start": 229,
+              "end": 232,
+              "pos": "AUX",
+              "lemma": "be",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "blue",
+              "start": 233,
+              "end": 237,
+              "pos": "ADJ",
+              "lemma": "blue",
+              "clause": 0,
+              "phrase": 4
+            },
+            {
+              "text": "and",
+              "start": 238,
+              "end": 241,
+              "pos": "CCONJ",
+              "lemma": "and",
+              "clause": 0,
+              "role": "coordinator"
+            },
+            {
+              "text": "patient",
+              "start": 242,
+              "end": 249,
+              "pos": "NOUN",
+              "lemma": "patient",
+              "clause": 0,
+              "phrase": 5
+            },
+            {
+              "text": ";",
+              "start": 249,
+              "end": 250,
+              "pos": "PUNCT",
+              "lemma": ";",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "the",
+              "start": 251,
+              "end": 254,
+              "pos": "DET",
+              "lemma": "the",
+              "clause": 0,
+              "phrase": 6
+            },
+            {
+              "text": "one",
+              "start": 255,
+              "end": 258,
+              "pos": "NUM",
+              "lemma": "one",
+              "clause": 0,
+              "phrase": 6
+            },
+            {
+              "text": "beneath",
+              "start": 259,
+              "end": 266,
+              "pos": "ADP",
+              "lemma": "beneath",
+              "clause": 0,
+              "phrase": 7,
+              "role": "preposition"
+            },
+            {
+              "text": "her",
+              "start": 267,
+              "end": 270,
+              "pos": "PRON",
+              "lemma": "her",
+              "clause": 0,
+              "phrase": 7
+            },
+            {
+              "text": "now",
+              "start": 271,
+              "end": 274,
+              "pos": "ADV",
+              "lemma": "now",
+              "clause": 0,
+              "phrase": 8
+            },
+            {
+              "text": "was",
+              "start": 275,
+              "end": 278,
+              "pos": "AUX",
+              "lemma": "be",
+              "clause": 0,
+              "phrase": 9
+            },
+            {
+              "text": "grey",
+              "start": 279,
+              "end": 283,
+              "pos": "ADJ",
+              "lemma": "gray",
+              "clause": 0,
+              "phrase": 10
+            },
+            {
+              "text": ",",
+              "start": 283,
+              "end": 284,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "restless",
+              "start": 285,
+              "end": 293,
+              "pos": "ADJ",
+              "lemma": "restless",
+              "clause": 0,
+              "phrase": 11
+            },
+            {
+              "text": ",",
+              "start": 293,
+              "end": 294,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "and",
+              "start": 295,
+              "end": 298,
+              "pos": "CCONJ",
+              "lemma": "and",
+              "clause": 0,
+              "role": "coordinator"
+            },
+            {
+              "text": "full",
+              "start": 299,
+              "end": 303,
+              "pos": "ADJ",
+              "lemma": "full",
+              "clause": 0,
+              "phrase": 12
+            },
+            {
+              "text": "of",
+              "start": 304,
+              "end": 306,
+              "pos": "ADP",
+              "lemma": "of",
+              "clause": 0,
+              "phrase": 13,
+              "role": "preposition"
+            },
+            {
+              "text": "small",
+              "start": 307,
+              "end": 312,
+              "pos": "ADV",
+              "lemma": "small",
+              "clause": 0,
+              "phrase": 13
+            },
+            {
+              "text": "white",
+              "start": 313,
+              "end": 318,
+              "pos": "ADJ",
+              "lemma": "white",
+              "clause": 0,
+              "phrase": 13
+            },
+            {
+              "text": "teeth",
+              "start": 319,
+              "end": 324,
+              "pos": "NOUN",
+              "lemma": "tooth",
+              "clause": 0,
+              "phrase": 13
+            },
+            {
+              "text": ".",
+              "start": 324,
+              "end": 325,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 2,
+              "start": 201,
+              "end": 208
+            },
+            {
+              "type": "NP",
+              "tokenStart": 3,
+              "tokenEnd": 4,
+              "start": 214,
+              "end": 217
+            },
+            {
+              "type": "VP",
+              "tokenStart": 4,
+              "tokenEnd": 5,
+              "start": 218,
+              "end": 228,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "VP",
+              "tokenStart": 5,
+              "tokenEnd": 6,
+              "start": 229,
+              "end": 232,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "AdjP",
+              "tokenStart": 6,
+              "tokenEnd": 7,
+              "start": 233,
+              "end": 237
+            },
+            {
+              "type": "NP",
+              "tokenStart": 8,
+              "tokenEnd": 9,
+              "start": 242,
+              "end": 249
+            },
+            {
+              "type": "NP",
+              "tokenStart": 10,
+              "tokenEnd": 12,
+              "start": 251,
+              "end": 258
+            },
+            {
+              "type": "PP",
+              "tokenStart": 12,
+              "tokenEnd": 14,
+              "start": 259,
+              "end": 270
+            },
+            {
+              "type": "AdvP",
+              "tokenStart": 14,
+              "tokenEnd": 15,
+              "start": 271,
+              "end": 274
+            },
+            {
+              "type": "VP",
+              "tokenStart": 15,
+              "tokenEnd": 16,
+              "start": 275,
+              "end": 278,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "AdjP",
+              "tokenStart": 16,
+              "tokenEnd": 17,
+              "start": 279,
+              "end": 283
+            },
+            {
+              "type": "AdjP",
+              "tokenStart": 18,
+              "tokenEnd": 19,
+              "start": 285,
+              "end": 293
+            },
+            {
+              "type": "AdjP",
+              "tokenStart": 21,
+              "tokenEnd": 22,
+              "start": 299,
+              "end": 303
+            },
+            {
+              "type": "PP",
+              "tokenStart": 22,
+              "tokenEnd": 26,
+              "start": 304,
+              "end": 324
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 27,
+              "start": 201,
+              "end": 325
+            },
+            {
+              "type": "relative",
+              "tokenStart": 2,
+              "tokenEnd": 5,
+              "start": 209,
+              "end": 228,
+              "parent": 0,
+              "position": "medial"
+            }
+          ],
+          "type": "complex"
+        }
+      ]
+    }
+  ],
+  [
+    "\"You'll want to sit down,\" a deckhand told her as he passed. She thanked him but stayed where she was.",
+    {
+      "sentences": [
+        {
+          "start": 0,
+          "end": 60,
+          "tokens": [
+            {
+              "text": "\"",
+              "start": 0,
+              "end": 1,
+              "pos": "PUNCT",
+              "lemma": "\"",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "You",
+              "start": 1,
+              "end": 4,
+              "pos": "PRON",
+              "lemma": "you",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "'ll",
+              "start": 4,
+              "end": 7,
+              "pos": "AUX",
+              "lemma": "will",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "want",
+              "start": 8,
+              "end": 12,
+              "pos": "VERB",
+              "lemma": "want",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "to",
+              "start": 13,
+              "end": 15,
+              "pos": "PART",
+              "lemma": "to",
+              "clause": 1,
+              "phrase": 2
+            },
+            {
+              "text": "sit",
+              "start": 16,
+              "end": 19,
+              "pos": "VERB",
+              "lemma": "sit",
+              "clause": 1,
+              "phrase": 2
+            },
+            {
+              "text": "down",
+              "start": 20,
+              "end": 24,
+              "pos": "ADP",
+              "lemma": "down",
+              "clause": 1,
+              "phrase": 2
+            },
+            {
+              "text": ",",
+              "start": 24,
+              "end": 25,
+              "pos": "PUNCT",
+              "lemma": ",",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "\"",
+              "start": 25,
+              "end": 26,
+              "pos": "PUNCT",
+              "lemma": "\"",
+              "clause": 0,
+              "role": "punctuation"
+            },
+            {
+              "text": "a",
+              "start": 27,
+              "end": 28,
+              "pos": "DET",
+              "lemma": "a",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "deckhand",
+              "start": 29,
+              "end": 37,
+              "pos": "NOUN",
+              "lemma": "deckhand",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "told",
+              "start": 38,
+              "end": 42,
+              "pos": "VERB",
+              "lemma": "tell",
+              "clause": 0,
+              "phrase": 4
+            },
+            {
+              "text": "her",
+              "start": 43,
+              "end": 46,
+              "pos": "PRON",
+              "lemma": "her",
+              "clause": 0,
+              "phrase": 5
+            },
+            {
+              "text": "as",
+              "start": 47,
+              "end": 49,
+              "pos": "SCONJ",
+              "lemma": "as",
+              "role": "subordinator",
+              "clause": 2
+            },
+            {
+              "text": "he",
+              "start": 50,
+              "end": 52,
+              "pos": "PRON",
+              "lemma": "he",
+              "clause": 2,
+              "phrase": 6
+            },
+            {
+              "text": "passed",
+              "start": 53,
+              "end": 59,
+              "pos": "VERB",
+              "lemma": "pass",
+              "clause": 2,
+              "phrase": 7
+            },
+            {
+              "text": ".",
+              "start": 59,
+              "end": 60,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 1,
+              "tokenEnd": 2,
+              "start": 1,
+              "end": 4
+            },
+            {
+              "type": "VP",
+              "tokenStart": 2,
+              "tokenEnd": 4,
+              "start": 4,
+              "end": 12,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "VP",
+              "tokenStart": 4,
+              "tokenEnd": 7,
+              "start": 13,
+              "end": 24,
+              "finite": false,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 9,
+              "tokenEnd": 11,
+              "start": 27,
+              "end": 37
+            },
+            {
+              "type": "VP",
+              "tokenStart": 11,
+              "tokenEnd": 12,
+              "start": 38,
+              "end": 42,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 12,
+              "tokenEnd": 13,
+              "start": 43,
+              "end": 46
+            },
+            {
+              "type": "NP",
+              "tokenStart": 14,
+              "tokenEnd": 15,
+              "start": 50,
+              "end": 52
+            },
+            {
+              "type": "VP",
+              "tokenStart": 15,
+              "tokenEnd": 16,
+              "start": 53,
+              "end": 59,
+              "finite": true,
+              "passive": false
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 17,
+              "start": 0,
+              "end": 60
+            },
+            {
+              "type": "nonfinite",
+              "tokenStart": 4,
+              "tokenEnd": 7,
+              "start": 13,
+              "end": 24,
+              "parent": 0,
+              "position": "medial"
+            },
+            {
+              "type": "adverbial",
+              "tokenStart": 13,
+              "tokenEnd": 16,
+              "start": 47,
+              "end": 59,
+              "parent": 0,
+              "position": "trailing"
+            }
+          ],
+          "type": "complex"
+        },
+        {
+          "start": 61,
+          "end": 102,
+          "tokens": [
+            {
+              "text": "She",
+              "start": 61,
+              "end": 64,
+              "pos": "PRON",
+              "lemma": "she",
+              "clause": 0,
+              "phrase": 0
+            },
+            {
+              "text": "thanked",
+              "start": 65,
+              "end": 72,
+              "pos": "VERB",
+              "lemma": "thank",
+              "clause": 0,
+              "phrase": 1
+            },
+            {
+              "text": "him",
+              "start": 73,
+              "end": 76,
+              "pos": "PRON",
+              "lemma": "him",
+              "clause": 0,
+              "phrase": 2
+            },
+            {
+              "text": "but",
+              "start": 77,
+              "end": 80,
+              "pos": "CCONJ",
+              "lemma": "but",
+              "clause": 0,
+              "role": "coordinator"
+            },
+            {
+              "text": "stayed",
+              "start": 81,
+              "end": 87,
+              "pos": "VERB",
+              "lemma": "stay",
+              "clause": 0,
+              "phrase": 3
+            },
+            {
+              "text": "where",
+              "start": 88,
+              "end": 93,
+              "pos": "ADV",
+              "lemma": "where",
+              "role": "subordinator",
+              "clause": 1
+            },
+            {
+              "text": "she",
+              "start": 94,
+              "end": 97,
+              "pos": "PRON",
+              "lemma": "she",
+              "clause": 1,
+              "phrase": 4
+            },
+            {
+              "text": "was",
+              "start": 98,
+              "end": 101,
+              "pos": "AUX",
+              "lemma": "be",
+              "clause": 1,
+              "phrase": 5
+            },
+            {
+              "text": ".",
+              "start": 101,
+              "end": 102,
+              "pos": "PUNCT",
+              "lemma": ".",
+              "clause": 0,
+              "role": "punctuation"
+            }
+          ],
+          "phrases": [
+            {
+              "type": "NP",
+              "tokenStart": 0,
+              "tokenEnd": 1,
+              "start": 61,
+              "end": 64
+            },
+            {
+              "type": "VP",
+              "tokenStart": 1,
+              "tokenEnd": 2,
+              "start": 65,
+              "end": 72,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 2,
+              "tokenEnd": 3,
+              "start": 73,
+              "end": 76
+            },
+            {
+              "type": "VP",
+              "tokenStart": 4,
+              "tokenEnd": 5,
+              "start": 81,
+              "end": 87,
+              "finite": true,
+              "passive": false
+            },
+            {
+              "type": "NP",
+              "tokenStart": 6,
+              "tokenEnd": 7,
+              "start": 94,
+              "end": 97
+            },
+            {
+              "type": "VP",
+              "tokenStart": 7,
+              "tokenEnd": 8,
+              "start": 98,
+              "end": 101,
+              "finite": true,
+              "passive": false
+            }
+          ],
+          "clauses": [
+            {
+              "type": "independent",
+              "tokenStart": 0,
+              "tokenEnd": 9,
+              "start": 61,
+              "end": 102
+            },
+            {
+              "type": "complement",
+              "tokenStart": 5,
+              "tokenEnd": 8,
+              "start": 88,
+              "end": 101,
+              "parent": 0,
+              "position": "trailing"
+            }
+          ],
+          "type": "complex"
+        }
+      ]
+    }
+  ]
+]
