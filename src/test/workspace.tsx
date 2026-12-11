@@ -12,6 +12,7 @@ export type PaneName = 'toolbar' | 'editor' | 'structure' | 'metrics';
 
 const PARSE_DELAY_MS = 300;
 const OBSERVED_WIDTH = 480;
+export const PARAGRAPH_HEIGHT = 30;
 
 /** happy-dom does no layout, so every observed element reports the same width. */
 class FixedWidthResizeObserver {
@@ -27,6 +28,22 @@ class FixedWidthResizeObserver {
   disconnect() {}
 }
 
+/** happy-dom does no layout, so paragraphs are stacked in a column of equal heights. */
+function layOutParagraphs(scroll: { top: number }) {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+    function (this: HTMLElement) {
+      const index = this.dataset.p;
+      if (index === undefined) return new DOMRect();
+      return new DOMRect(
+        0,
+        Number(index) * PARAGRAPH_HEIGHT - scroll.top,
+        OBSERVED_WIDTH,
+        PARAGRAPH_HEIGHT,
+      );
+    },
+  );
+}
+
 /**
  * Mounts the workspace panes against a fresh store and a fake parser worker, each pane in its
  * own Profiler so interactions can be measured by which panes commit.
@@ -38,7 +55,16 @@ export async function mountWorkspace(
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   installFakeWorker();
   vi.stubGlobal('ResizeObserver', FixedWidthResizeObserver);
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const scroll = { top: 0 };
+  layOutParagraphs(scroll);
+  vi.useFakeTimers({
+    toFake: [
+      'setTimeout',
+      'clearTimeout',
+      'requestAnimationFrame',
+      'cancelAnimationFrame',
+    ],
+  });
   vi.resetModules();
   const [
     { useAppStore },
@@ -89,6 +115,7 @@ export async function mountWorkspace(
       view.unmount();
       vi.useRealTimers();
       vi.unstubAllGlobals();
+      vi.restoreAllMocks();
     },
     /** Counts commits per pane during `interaction`. */
     commitsDuring(interaction: () => void): Record<PaneName, number> {
@@ -153,10 +180,25 @@ export async function mountWorkspace(
     deliverParses() {
       act(() => FakeWorker.instances[0]?.respond(cache));
     },
-    /** Pauses and delivers parses, leaving the document settled. */
+    /** Scrolls the workspace so the given paragraph is at the top of the viewport. */
+    scrollToParagraph(index: number) {
+      scroll.top = index * PARAGRAPH_HEIGHT;
+      act(() => {
+        fireEvent.scroll(view.container);
+        vi.advanceTimersToNextFrame();
+      });
+    },
+    /** Runs the next animation frame. */
+    nextFrame() {
+      act(() => {
+        vi.advanceTimersToNextFrame();
+      });
+    },
+    /** Pauses, delivers parses and renders a frame, leaving the document settled. */
     settle() {
       this.pause();
       this.deliverParses();
+      this.nextFrame();
     },
   };
 }

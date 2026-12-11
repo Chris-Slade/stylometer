@@ -8,6 +8,7 @@ import { parsed } from '#/test/corpus';
 
 import { highlightedKeys, highlightStyles } from './highlight';
 import { paragraphNodes } from './nodes';
+import { ALL_PARAGRAPHS } from './paragraphRange';
 import { StructuredText } from './StructuredText';
 
 withCorpus((corpus) => {
@@ -35,7 +36,10 @@ withCorpus((corpus) => {
       bench,
       corpus,
       'renderToStaticMarkup of StructuredText for the document',
-      () => renderToStaticMarkup(<StructuredText doc={doc} />),
+      () =>
+        renderToStaticMarkup(
+          <StructuredText doc={doc} rich={ALL_PARAGRAPHS} />,
+        ),
       SLOW,
     );
   });

@@ -3,7 +3,11 @@ import { act } from 'react';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import { SAMPLE_TEXT } from '#/content/sample';
-import { mountWorkspace, type MountedWorkspace } from '#/test/workspace';
+import {
+  mountWorkspace,
+  PARAGRAPH_HEIGHT,
+  type MountedWorkspace,
+} from '#/test/workspace';
 
 let workspace: MountedWorkspace;
 
@@ -21,10 +25,17 @@ describe('pane commits per interaction', () => {
     workspace = await mountWorkspace();
     expect({
       paste: workspace.commitsDuring(() => workspace.paste(SAMPLE_TEXT)),
+      frame: workspace.commitsDuring(() => workspace.nextFrame()),
       pause: workspace.commitsDuring(() => workspace.pause()),
       parses: workspace.commitsDuring(() => workspace.deliverParses()),
     }).toMatchInlineSnapshot(`
       {
+        "frame": {
+          "editor": 1,
+          "metrics": 0,
+          "structure": 1,
+          "toolbar": 0,
+        },
         "parses": {
           "editor": 1,
           "metrics": 4,
@@ -179,6 +190,38 @@ describe('pane commits per interaction', () => {
           "editor": 1,
           "metrics": 0,
           "structure": 1,
+          "toolbar": 0,
+        },
+      }
+    `);
+  });
+
+  it('scrolling a long document', async () => {
+    workspace = await mountWorkspace();
+    workspace.paste(
+      Array.from({ length: 1000 }, (_, i) => `Sentence ${i}.`).join('\n'),
+    );
+    workspace.settle();
+    const viewport = Math.ceil(window.innerHeight / PARAGRAPH_HEIGHT);
+    expect({
+      quarterViewport: workspace.commitsDuring(() =>
+        workspace.scrollToParagraph(Math.floor(viewport / 4)),
+      ),
+      fiveViewports: workspace.commitsDuring(() =>
+        workspace.scrollToParagraph(5 * viewport),
+      ),
+    }).toMatchInlineSnapshot(`
+      {
+        "fiveViewports": {
+          "editor": 1,
+          "metrics": 0,
+          "structure": 1,
+          "toolbar": 0,
+        },
+        "quarterViewport": {
+          "editor": 0,
+          "metrics": 0,
+          "structure": 0,
           "toolbar": 0,
         },
       }

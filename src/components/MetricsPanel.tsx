@@ -31,10 +31,27 @@ import { scopeOf } from '#/metrics/scope';
 import { useAppStore } from '#/state/appStore';
 import { MAX_MONOTONY_SPREAD, MIN_MONOTONY_SPREAD } from '#/state/settings';
 
+const REVEAL_ATTEMPTS = 10;
+
+/**
+ * Scrolls a sentence of the structure view into view. A sentence far from the viewport is
+ * plain text with no span of its own, so its paragraph is revealed first and the sentence once
+ * its spans render.
+ */
 export function revealSentence(key: string) {
-  document
-    .querySelector(`[data-structure] [data-s="${key}"]`)
-    ?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const structure = document.querySelector('[data-structure]');
+  const sentence = () => structure?.querySelector(`[data-s="${key}"]`);
+  const reveal = (element: Element | null | undefined) =>
+    element?.scrollIntoView({ block: 'center', behavior: 'instant' });
+
+  if (sentence()) return reveal(sentence());
+  reveal(structure?.querySelector(`[data-p="${key.split('.')[0]}"]`));
+  let attempts = REVEAL_ATTEMPTS;
+  const retry = () => {
+    if (sentence()) reveal(sentence());
+    else if (--attempts > 0) requestAnimationFrame(retry);
+  };
+  requestAnimationFrame(retry);
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
