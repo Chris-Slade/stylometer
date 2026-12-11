@@ -5,6 +5,8 @@ import {
   ButtonBase,
   IconButton,
   Slider,
+  ToggleButton,
+  ToggleButtonGroup,
   Tooltip,
   Typography,
 } from '@mui/material';
@@ -29,7 +31,11 @@ import {
 } from '#/metrics/metrics';
 import { scopeOf } from '#/metrics/scope';
 import { useAppStore } from '#/state/appStore';
-import { MAX_MONOTONY_SPREAD, MIN_MONOTONY_SPREAD } from '#/state/settings';
+import {
+  MAX_MONOTONY_SPREAD,
+  MIN_MONOTONY_SPREAD,
+  type DistributionValue,
+} from '#/state/settings';
 
 const REVEAL_ATTEMPTS = 10;
 
@@ -160,6 +166,11 @@ function StatList({ stats }: { stats: Stat[] }) {
   );
 }
 
+const PERCENTAGE = new Intl.NumberFormat(undefined, {
+  style: 'percent',
+  maximumSignificantDigits: 2,
+});
+
 function Distribution({
   title,
   items,
@@ -167,6 +178,7 @@ function Distribution({
   title: string;
   items: DistributionItem[];
 }) {
+  const value = useAppStore((state) => state.settings.distributionValue);
   if (items.length === 0) return null;
   return (
     <Box>
@@ -204,12 +216,14 @@ function Distribution({
           <Box
             component="span"
             sx={{
-              flex: '0 0 2.5em',
+              flex: '0 0 3.5em',
               textAlign: 'right',
               fontVariantNumeric: 'tabular-nums',
             }}
           >
-            {item.count}
+            {value === 'percentage'
+              ? PERCENTAGE.format(item.share)
+              : item.count}
           </Box>
         </Row>
       ))}
@@ -255,6 +269,34 @@ function MonotonyThreshold({
         sx={{ color: 'text.secondary' }}
       />
     </Box>
+  );
+}
+
+function DistributionValueToggle() {
+  const value = useAppStore((state) => state.settings.distributionValue);
+  const updateSettings = useAppStore((state) => state.updateSettings);
+  return (
+    <ToggleButtonGroup
+      size="small"
+      exclusive
+      value={value}
+      aria-label="Distribution values"
+      onChange={(_, next: DistributionValue | null) =>
+        next && updateSettings({ distributionValue: next })
+      }
+      sx={{
+        '& .MuiToggleButton-root': {
+          py: 0,
+          px: 0.75,
+          lineHeight: 1.5,
+          fontSize: '0.75rem',
+          textTransform: 'none',
+        },
+      }}
+    >
+      <ToggleButton value="count">Count</ToggleButton>
+      <ToggleButton value="percentage">Percent</ToggleButton>
+    </ToggleButtonGroup>
   );
 }
 
@@ -598,6 +640,7 @@ export function MetricsPanel() {
           {analyzing ? ' · analyzing…' : ''}
         </Typography>
         <Box sx={{ flex: 1 }} />
+        {metricsOpen && <DistributionValueToggle />}
         <IconButton
           size="small"
           aria-label={metricsOpen ? 'Collapse metrics' : 'Expand metrics'}

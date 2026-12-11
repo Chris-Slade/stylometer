@@ -8,6 +8,7 @@ export const FONT_SIZES = [
 ] as const;
 export type FontSize = (typeof FONT_SIZES)[number];
 export type Measure = 'fill' | 80 | 70 | 60;
+export type DistributionValue = 'count' | 'percentage';
 export const MIN_MONOTONY_SPREAD = 1;
 export const MAX_MONOTONY_SPREAD = 12;
 
@@ -20,6 +21,8 @@ export interface ViewSettings {
   measure: Measure;
   /** Largest difference in words between sentences that still counts as a monotonous run. */
   monotonySpread: number;
+  /** How each item of a distribution of mutually exclusive categories is quantified. */
+  distributionValue: DistributionValue;
 }
 
 export const DEFAULT_SETTINGS: ViewSettings = {
@@ -30,6 +33,7 @@ export const DEFAULT_SETTINGS: ViewSettings = {
   fontSize: 12,
   measure: 'fill',
   monotonySpread: 3,
+  distributionValue: 'count',
 };
 
 export const FONT_STACKS: Record<FontChoice, string> = {
