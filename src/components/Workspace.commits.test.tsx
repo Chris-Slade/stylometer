@@ -27,7 +27,7 @@ describe('pane commits per interaction', () => {
       {
         "parses": {
           "editor": 1,
-          "metrics": 3,
+          "metrics": 4,
           "structure": 1,
           "toolbar": 0,
         },

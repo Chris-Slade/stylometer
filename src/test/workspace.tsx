@@ -11,6 +11,21 @@ import { FakeWorker, installFakeWorker } from './fakeWorker';
 export type PaneName = 'toolbar' | 'editor' | 'structure' | 'metrics';
 
 const PARSE_DELAY_MS = 300;
+const OBSERVED_WIDTH = 480;
+
+/** happy-dom does no layout, so every observed element reports the same width. */
+class FixedWidthResizeObserver {
+  constructor(private readonly callback: ResizeObserverCallback) {}
+  observe(target: Element) {
+    const entry = {
+      target,
+      contentRect: { width: OBSERVED_WIDTH, height: 0 },
+    } as unknown as ResizeObserverEntry;
+    this.callback([entry], this as unknown as ResizeObserver);
+  }
+  unobserve() {}
+  disconnect() {}
+}
 
 /**
  * Mounts the workspace panes against a fresh store and a fake parser worker, each pane in its
@@ -22,6 +37,7 @@ export async function mountWorkspace(
 ) {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   installFakeWorker();
+  vi.stubGlobal('ResizeObserver', FixedWidthResizeObserver);
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   vi.resetModules();
   const [

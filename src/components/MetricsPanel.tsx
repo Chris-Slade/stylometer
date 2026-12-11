@@ -9,8 +9,16 @@ import {
   Typography,
 } from '@mui/material';
 import { BarChart } from '@mui/x-charts/BarChart';
-import { memo, useId, useMemo, type ReactNode } from 'react';
+import {
+  memo,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
+import { groupValues, type ValueGroup } from '#/metrics/grouping';
 import {
   computeMetrics,
   type DistributionItem,
@@ -233,51 +241,132 @@ function MonotonyThreshold({
   );
 }
 
-function LengthChart({
-  title,
+const CHART_HEIGHT = 140;
+const MAX_BARS = 200;
+const MIN_BAR_PITCH = 4;
+const TICK_LABEL_PITCH = 56;
+const CHART_MARGIN = { top: 4, right: 4, bottom: 0, left: 0 };
+const BAR_COLOR = 'var(--mui-palette-text-secondary)';
+
+function useElementWidth() {
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(Math.floor(entry.contentRect.width)),
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element]);
+  return [setElement, width] as const;
+}
+
+/**
+ * Renders a chart at the width of its slot. Charts given no width measure their container with
+ * getComputedStyle, which forces a synchronous layout of the whole page.
+ */
+function ChartFrame({ children }: { children: (width: number) => ReactNode }) {
+  const [ref, width] = useElementWidth();
+  return (
+    <Box ref={ref} sx={{ height: CHART_HEIGHT }}>
+      {width > 0 && children(width)}
+    </Box>
+  );
+}
+
+/** Labels evenly spaced ticks without measuring every label. */
+function spacedLabels(count: number, width: number) {
+  const labels = Math.max(2, Math.floor(width / TICK_LABEL_PITCH));
+  const step = Math.max(1, Math.ceil(count / labels));
+  return (_: unknown, index: number) => index % step === 0;
+}
+
+function LengthBars({
+  width,
   unit,
   values,
   onSelect,
 }: {
+  width: number;
+  unit: string;
+  values: number[];
+  onSelect?: (start: number, end: number) => void;
+}) {
+  const groups = useMemo(
+    () =>
+      groupValues(
+        values,
+        Math.min(MAX_BARS, Math.floor(width / MIN_BAR_PITCH)),
+      ),
+    [values, width],
+  );
+  const describe = (group: ValueGroup) =>
+    group.start === group.end
+      ? `${unit} ${group.start + 1}`
+      : `${unit}s ${group.start + 1}–${group.end + 1}`;
+  const byLabel = new Map(groups.map((group) => [group.start + 1, group]));
+
+  return (
+    <BarChart
+      width={width}
+      height={CHART_HEIGHT}
+      skipAnimation
+      hideLegend
+      margin={CHART_MARGIN}
+      series={[
+        {
+          data: groups.map((group) => group.value),
+          color: BAR_COLOR,
+          valueFormatter: (v, { dataIndex }) =>
+            groups[dataIndex]?.start === groups[dataIndex]?.end
+              ? `${v} words`
+              : `${v} words on average`,
+        },
+      ]}
+      xAxis={[
+        {
+          scaleType: 'band',
+          data: groups.map((group) => group.start + 1),
+          label: unit,
+          height: 40,
+          disableTicks: true,
+          categoryGapRatio: 0.25,
+          tickLabelInterval: spacedLabels(groups.length, width),
+          valueFormatter: (v: number, context) =>
+            context.location === 'tooltip'
+              ? describe(byLabel.get(v)!)
+              : String(v),
+        },
+      ]}
+      yAxis={[{ label: 'Words', width: 44, tickNumber: 3 }]}
+      onItemClick={(_, item) => {
+        const group = groups[item.dataIndex];
+        onSelect?.(group.start, group.end);
+      }}
+      sx={{
+        '& .MuiBarElement-root': { cursor: onSelect ? 'pointer' : 'default' },
+      }}
+    />
+  );
+}
+
+function LengthChart({
+  title,
+  ...bars
+}: {
   title: string;
   unit: string;
   values: number[];
-  onSelect?: (index: number) => void;
+  onSelect?: (start: number, end: number) => void;
 }) {
-  if (values.length === 0) return null;
+  if (bars.values.length === 0) return null;
   return (
     <Box>
       <Subheading>{title}</Subheading>
-      <BarChart
-        height={140}
-        skipAnimation
-        hideLegend
-        margin={{ top: 4, right: 4, bottom: 0, left: 0 }}
-        series={[
-          {
-            data: values,
-            color: 'var(--mui-palette-text-secondary)',
-            valueFormatter: (v) => `${v} words`,
-          },
-        ]}
-        xAxis={[
-          {
-            scaleType: 'band',
-            data: values.map((_, i) => i + 1),
-            label: unit,
-            height: 40,
-            disableTicks: true,
-            categoryGapRatio: 0.25,
-            valueFormatter: (v: number, context) =>
-              context.location === 'tooltip' ? `${unit} ${v}` : String(v),
-          },
-        ]}
-        yAxis={[{ label: 'Words', width: 44, tickNumber: 3 }]}
-        onItemClick={(_, item) => onSelect?.(item.dataIndex)}
-        sx={{
-          '& .MuiBarElement-root': { cursor: onSelect ? 'pointer' : 'default' },
-        }}
-      />
+      <ChartFrame>
+        {(width) => <LengthBars width={width} {...bars} />}
+      </ChartFrame>
     </Box>
   );
 }
@@ -296,44 +385,50 @@ function Histogram({
   return (
     <Box>
       <Subheading>{title}</Subheading>
-      <BarChart
-        height={140}
-        skipAnimation
-        hideLegend
-        margin={{ top: 4, right: 4, bottom: 0, left: 0 }}
-        series={[
-          {
-            data: bins.map((bin) => bin.count),
-            color: 'var(--mui-palette-text-secondary)',
-            valueFormatter: (v) => `${v} ${v === 1 ? unit : `${unit}s`}`,
-          },
-        ]}
-        xAxis={[
-          {
-            scaleType: 'band',
-            data: bins.map((bin) => bin.label),
-            label: 'Words',
-            height: 40,
-            disableTicks: true,
-            categoryGapRatio: 0.1,
-            valueFormatter: (v: string, context) =>
-              context.location === 'tooltip' ? `${v} words` : v,
-          },
-        ]}
-        yAxis={[
-          {
-            label: `${unit[0].toUpperCase()}${unit.slice(1)}s`,
-            width: 44,
-            tickNumber: 3,
-            tickMinStep: 1,
-          },
-        ]}
-        onItemClick={(_, item) => {
-          const bin = bins[item.dataIndex];
-          if (bin.count > 0) toggleHighlight(bin.highlight);
-        }}
-        sx={{ '& .MuiBarElement-root': { cursor: 'pointer' } }}
-      />
+      <ChartFrame>
+        {(width) => (
+          <BarChart
+            width={width}
+            height={CHART_HEIGHT}
+            skipAnimation
+            hideLegend
+            margin={CHART_MARGIN}
+            series={[
+              {
+                data: bins.map((bin) => bin.count),
+                color: BAR_COLOR,
+                valueFormatter: (v) => `${v} ${v === 1 ? unit : `${unit}s`}`,
+              },
+            ]}
+            xAxis={[
+              {
+                scaleType: 'band',
+                data: bins.map((bin) => bin.label),
+                label: 'Words',
+                height: 40,
+                disableTicks: true,
+                categoryGapRatio: 0.1,
+                tickLabelInterval: spacedLabels(bins.length, width),
+                valueFormatter: (v: string, context) =>
+                  context.location === 'tooltip' ? `${v} words` : v,
+              },
+            ]}
+            yAxis={[
+              {
+                label: `${unit[0].toUpperCase()}${unit.slice(1)}s`,
+                width: 44,
+                tickNumber: 3,
+                tickMinStep: 1,
+              },
+            ]}
+            onItemClick={(_, item) => {
+              const bin = bins[item.dataIndex];
+              if (bin.count > 0) toggleHighlight(bin.highlight);
+            }}
+            sx={{ '& .MuiBarElement-root': { cursor: 'pointer' } }}
+          />
+        )}
+      </ChartFrame>
     </Box>
   );
 }
@@ -352,10 +447,18 @@ const MetricsReportView = memo(function MetricsReportView({
     [report],
   );
 
-  const selectSentence = (index: number) => {
-    const sentence = report.sentenceLengths[index];
-    toggleHighlight({ id: `sentence:${sentence.key}`, spans: [sentence.span] });
-    revealSentence(sentence.key);
+  const selectSentences = (start: number, end: number) => {
+    const sentences = report.sentenceLengths.slice(start, end + 1);
+    const [first] = sentences;
+    toggleHighlight(
+      sentences.length === 1
+        ? { id: `sentence:${first.key}`, spans: [first.span] }
+        : {
+            id: `sentences:${first.key}-${sentences.at(-1)!.key}`,
+            spans: sentences.map((sentence) => sentence.span),
+          },
+    );
+    revealSentence(first.key);
   };
 
   return (
@@ -385,7 +488,7 @@ const MetricsReportView = memo(function MetricsReportView({
           title="Words per sentence"
           unit="Sentence"
           values={sentenceWords}
-          onSelect={selectSentence}
+          onSelect={selectSentences}
         />
         <LengthChart
           title="Words per paragraph"
