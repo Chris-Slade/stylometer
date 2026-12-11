@@ -9,14 +9,14 @@ import {
   Typography,
 } from '@mui/material';
 import { BarChart } from '@mui/x-charts/BarChart';
-import { useId, useMemo, type ReactNode } from 'react';
+import { memo, useId, useMemo, type ReactNode } from 'react';
 
 import {
   computeMetrics,
   type DistributionItem,
   type Highlight,
   type HistogramBin,
-  type SentenceLength,
+  type MetricsReport,
   type Stat,
 } from '#/metrics/metrics';
 import { scopeOf } from '#/metrics/scope';
@@ -71,10 +71,12 @@ function Row({
   hint?: string;
   children: ReactNode;
 }) {
-  const active = useAppStore((state) => state.highlight);
+  const active = useAppStore(
+    (state) => !!highlight && state.highlight?.id === highlight.id,
+  );
   const toggleHighlight = useAppStore((state) => state.toggleHighlight);
   const interactive = !!highlight && highlight.spans.length > 0;
-  const selected = interactive && active?.id === highlight.id;
+  const selected = interactive && active;
   const row = (
     <ButtonBase
       component="div"
@@ -336,6 +338,89 @@ function Histogram({
   );
 }
 
+const MetricsReportView = memo(function MetricsReportView({
+  report,
+  monotonySpread,
+}: {
+  report: MetricsReport;
+  monotonySpread: number;
+}) {
+  const toggleHighlight = useAppStore((state) => state.toggleHighlight);
+  const updateSettings = useAppStore((state) => state.updateSettings);
+  const sentenceWords = useMemo(
+    () => report.sentenceLengths.map((l) => l.words),
+    [report],
+  );
+
+  const selectSentence = (index: number) => {
+    const sentence = report.sentenceLengths[index];
+    toggleHighlight({ id: `sentence:${sentence.key}`, spans: [sentence.span] });
+    revealSentence(sentence.key);
+  };
+
+  return (
+    <Box
+      sx={{
+        flex: 1,
+        minHeight: 0,
+        overflowY: 'auto',
+        px: 2,
+        pb: 2,
+        display: 'grid',
+        gap: 4,
+        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+        alignItems: 'start',
+      }}
+    >
+      <Section title="Basics">
+        <StatList stats={report.basics} />
+      </Section>
+      <Section title="Sentence Statistics">
+        <StatList stats={report.sentenceStats} />
+        <MonotonyThreshold
+          value={monotonySpread}
+          onChange={(n) => updateSettings({ monotonySpread: n })}
+        />
+        <LengthChart
+          title="Words per sentence"
+          unit="Sentence"
+          values={sentenceWords}
+          onSelect={selectSentence}
+        />
+        <LengthChart
+          title="Words per paragraph"
+          unit="Paragraph"
+          values={report.paragraphLengths}
+        />
+        <Histogram
+          title="Sentence length histogram"
+          unit="sentence"
+          bins={report.sentenceHistogram}
+        />
+        <Histogram
+          title="Paragraph length histogram"
+          unit="paragraph"
+          bins={report.paragraphHistogram}
+        />
+      </Section>
+      <Section title="Syntax">
+        <StatList stats={report.syntax} />
+        <Distribution title="Sentence types" items={report.sentenceTypes} />
+        <Distribution
+          title="Subordinate clause placement"
+          items={report.placement}
+        />
+        <Distribution title="Sentence openers" items={report.openers} />
+      </Section>
+      <Section title="Diction">
+        <StatList stats={report.diction} />
+        <Distribution title="Most repeated words" items={report.repeated} />
+        <Distribution title="Parts of speech" items={report.partsOfSpeech} />
+      </Section>
+    </Box>
+  );
+});
+
 export function MetricsPanel() {
   const settled = useAppStore((state) => state.settled);
   const analyzing = useAppStore((state) => !state.live.complete);
@@ -344,28 +429,20 @@ export function MetricsPanel() {
   );
   const metricsOpen = useAppStore((state) => state.metricsOpen);
   const setMetricsOpen = useAppStore((state) => state.setMetricsOpen);
-  const toggleHighlight = useAppStore((state) => state.toggleHighlight);
   const scope = useMemo(
     () => scopeOf(settled, selection),
     [settled, selection],
   );
   const monotonySpread = useAppStore((state) => state.settings.monotonySpread);
-  const updateSettings = useAppStore((state) => state.updateSettings);
   const report = useMemo(
-    () => computeMetrics(scope, { monotonySpread }),
-    [scope, monotonySpread],
+    () => (metricsOpen ? computeMetrics(scope, { monotonySpread }) : null),
+    [metricsOpen, scope, monotonySpread],
   );
 
   const scopeLabel =
     scope.kind === 'selection'
       ? `Selection · ${scope.sentences.length} ${scope.sentences.length === 1 ? 'sentence' : 'sentences'}`
       : 'Document';
-
-  const selectSentence = (lengths: SentenceLength[]) => (index: number) => {
-    const sentence = lengths[index];
-    toggleHighlight({ id: `sentence:${sentence.key}`, spans: [sentence.span] });
-    revealSentence(sentence.key);
-  };
 
   return (
     <Box
@@ -414,69 +491,8 @@ export function MetricsPanel() {
           )}
         </IconButton>
       </Box>
-      {metricsOpen && (
-        <Box
-          sx={{
-            flex: 1,
-            minHeight: 0,
-            overflowY: 'auto',
-            px: 2,
-            pb: 2,
-            display: 'grid',
-            gap: 4,
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            alignItems: 'start',
-          }}
-        >
-          <Section title="Basics">
-            <StatList stats={report.basics} />
-          </Section>
-          <Section title="Sentence Statistics">
-            <StatList stats={report.sentenceStats} />
-            <MonotonyThreshold
-              value={monotonySpread}
-              onChange={(n) => updateSettings({ monotonySpread: n })}
-            />
-            <LengthChart
-              title="Words per sentence"
-              unit="Sentence"
-              values={report.sentenceLengths.map((l) => l.words)}
-              onSelect={selectSentence(report.sentenceLengths)}
-            />
-            <LengthChart
-              title="Words per paragraph"
-              unit="Paragraph"
-              values={report.paragraphLengths}
-            />
-            <Histogram
-              title="Sentence length histogram"
-              unit="sentence"
-              bins={report.sentenceHistogram}
-            />
-            <Histogram
-              title="Paragraph length histogram"
-              unit="paragraph"
-              bins={report.paragraphHistogram}
-            />
-          </Section>
-          <Section title="Syntax">
-            <StatList stats={report.syntax} />
-            <Distribution title="Sentence types" items={report.sentenceTypes} />
-            <Distribution
-              title="Subordinate clause placement"
-              items={report.placement}
-            />
-            <Distribution title="Sentence openers" items={report.openers} />
-          </Section>
-          <Section title="Diction">
-            <StatList stats={report.diction} />
-            <Distribution title="Most repeated words" items={report.repeated} />
-            <Distribution
-              title="Parts of speech"
-              items={report.partsOfSpeech}
-            />
-          </Section>
-        </Box>
+      {report && (
+        <MetricsReportView report={report} monotonySpread={monotonySpread} />
       )}
     </Box>
   );

@@ -32,6 +32,12 @@ const MONOTONY_MIN_RUN = 3;
 const REPEATED_MIN_COUNT = 3;
 const REPEATED_LIMIT = 8;
 const HISTOGRAM_MAX_BINS = 10;
+const REPEATABLE_POS: ReadonlySet<string> = new Set([
+  'NOUN',
+  'VERB',
+  'ADJ',
+  'ADV',
+]);
 
 export interface Highlight {
   id: string;
@@ -130,27 +136,47 @@ function standardDeviation(values: number[]): number {
   return Math.sqrt(mean(values.map((v) => (v - m) ** 2)));
 }
 
-function mtldPass(words: string[]): number {
+/** `seen[id]` holds the segment in which word `id` last appeared, so segments reset without reallocating. */
+function mtldPass(ids: Int32Array, seen: Int32Array, reverse: boolean): number {
+  const n = ids.length;
+  seen.fill(0);
+  let segment = 1;
   let factors = 0;
-  let types = new Set<string>();
+  let types = 0;
   let count = 0;
-  for (const word of words) {
-    types.add(word);
+  for (let k = 0; k < n; k++) {
+    const id = ids[reverse ? n - 1 - k : k];
+    if (seen[id] !== segment) {
+      seen[id] = segment;
+      types++;
+    }
     count++;
-    if (types.size / count <= MTLD_THRESHOLD) {
+    if (types / count <= MTLD_THRESHOLD) {
       factors++;
-      types = new Set();
+      segment++;
+      types = 0;
       count = 0;
     }
   }
-  if (count > 0) factors += (1 - types.size / count) / (1 - MTLD_THRESHOLD);
-  return factors < 1 ? words.length : words.length / factors;
+  if (count > 0) factors += (1 - types / count) / (1 - MTLD_THRESHOLD);
+  return factors < 1 ? n : n / factors;
 }
 
 /** Measure of Textual Lexical Diversity (McCarthy & Jarvis, 2010), averaged over both reading directions. */
 export function mtld(words: string[]): number {
   if (words.length < MTLD_MIN_WORDS) return NaN;
-  return (mtldPass(words) + mtldPass([...words].reverse())) / 2;
+  const idOf = new Map<string, number>();
+  const ids = new Int32Array(words.length);
+  words.forEach((word, i) => {
+    let id = idOf.get(word);
+    if (id === undefined) {
+      id = idOf.size;
+      idOf.set(word, id);
+    }
+    ids[i] = id;
+  });
+  const seen = new Int32Array(idOf.size);
+  return (mtldPass(ids, seen, false) + mtldPass(ids, seen, true)) / 2;
 }
 
 function tokenSpan(s: ScopedSentence, token: Token): Span {
@@ -207,8 +233,8 @@ function classifyOpener(s: ScopedSentence): { opener: Opener; span: Span } {
   return { opener: 'other', span };
 }
 
-function isMannerAdverb(token: Token): boolean {
-  const word = token.text.toLowerCase();
+/** `word` is the token's text in lower case. */
+function isMannerAdverb(token: Token, word: string): boolean {
   return (
     token.pos === 'ADV' &&
     word.length > 4 &&
@@ -218,25 +244,35 @@ function isMannerAdverb(token: Token): boolean {
   );
 }
 
-function isNominalization(token: Token): boolean {
-  const word = token.text.toLowerCase();
-  const singular = word.replace(/s$/, '');
+/** `word` is the token's text in lower case. */
+function isNominalization(token: Token, word: string): boolean {
   return (
     token.pos === 'NOUN' &&
     word.length >= 7 &&
     NOMINALIZATION_SUFFIX.test(word) &&
     !NOMINALIZATION_EXCEPTIONS.has(word) &&
-    !NOMINALIZATION_EXCEPTIONS.has(singular)
+    !NOMINALIZATION_EXCEPTIONS.has(word.replace(/s$/, ''))
   );
+}
+
+const NON_LETTER = /[^\p{L}]/gu;
+
+function letterCount(text: string): number {
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i) | 0x20;
+    if (code < 0x61 || code > 0x7a) return text.replace(NON_LETTER, '').length;
+  }
+  return text.length;
 }
 
 function fillerSpans(s: ScopedSentence): Span[] {
   const spans: Span[] = [];
   const { tokens } = s.sentence;
+  const lower = tokens.map((token) => token.text.toLowerCase());
   tokens.forEach((token, k) => {
-    const word = token.text.toLowerCase();
+    const word = lower[k];
     const next = tokens[k + 1];
-    if (FILLER_HEADS_WITH_OF.has(word) && next?.text.toLowerCase() === 'of') {
+    if (FILLER_HEADS_WITH_OF.has(word) && lower[k + 1] === 'of') {
       spans.push({ ...tokenSpan(s, token), end: tokenSpan(s, next).end });
     } else if (
       FILLER_WORDS.has(word) &&
@@ -478,18 +514,19 @@ export function computeMetrics(
     },
   ];
 
-  const lyAdverbs = words
-    .filter(({ token }) => isMannerAdverb(token))
-    .map(({ s, token }) => tokenSpan(s, token));
+  const lowerWords = words.map(({ token }) => token.text.toLowerCase());
+  const lyAdverbs: Span[] = [];
+  const nominalizations: Span[] = [];
+  let letters = 0;
+  words.forEach(({ s, token }, i) => {
+    if (isMannerAdverb(token, lowerWords[i]))
+      lyAdverbs.push(tokenSpan(s, token));
+    if (isNominalization(token, lowerWords[i]))
+      nominalizations.push(tokenSpan(s, token));
+    letters += letterCount(token.text);
+  });
   const fillers = sentences.flatMap(fillerSpans);
-  const nominalizations = words
-    .filter(({ token }) => isNominalization(token))
-    .map(({ s, token }) => tokenSpan(s, token));
-  const letters = words.reduce(
-    (sum, { token }) => sum + token.text.replace(/[^\p{L}]/gu, '').length,
-    0,
-  );
-  const diversity = mtld(words.map(({ token }) => token.text.toLowerCase()));
+  const diversity = mtld(lowerWords);
 
   const diction: Stat[] = [
     {
@@ -522,18 +559,16 @@ export function computeMetrics(
     },
   ];
 
-  const lemmaGroups = Object.groupBy(
-    words.filter(({ token }) => {
-      const lemma = token.lemma.toLowerCase();
-      return (
-        ['NOUN', 'VERB', 'ADJ', 'ADV'].includes(token.pos) &&
-        lemma.length >= 3 &&
-        !REPETITION_STOP_LEMMAS.has(lemma)
-      );
-    }),
-    ({ token }) => token.lemma.toLowerCase(),
-  );
-  const repeated = (Object.entries(lemmaGroups) as [string, typeof words][])
+  const lemmaGroups = new Map<string, typeof words>();
+  for (const word of words) {
+    if (!REPEATABLE_POS.has(word.token.pos)) continue;
+    const lemma = word.token.lemma.toLowerCase();
+    if (lemma.length < 3 || REPETITION_STOP_LEMMAS.has(lemma)) continue;
+    const uses = lemmaGroups.get(lemma);
+    if (uses) uses.push(word);
+    else lemmaGroups.set(lemma, [word]);
+  }
+  const repeated = [...lemmaGroups]
     .filter(([, uses]) => uses.length >= REPEATED_MIN_COUNT)
     .sort(
       ([a, aUses], [b, bUses]) =>

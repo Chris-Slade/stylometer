@@ -78,7 +78,7 @@ describe('pane commits per interaction', () => {
         },
         "type": {
           "editor": 1,
-          "metrics": 2,
+          "metrics": 1,
           "structure": 1,
           "toolbar": 0,
         },
@@ -159,7 +159,7 @@ describe('pane commits per interaction', () => {
       {
         "highlight": {
           "editor": 1,
-          "metrics": 1,
+          "metrics": 0,
           "structure": 1,
           "toolbar": 0,
         },
@@ -171,7 +171,7 @@ describe('pane commits per interaction', () => {
         },
         "unhighlight": {
           "editor": 1,
-          "metrics": 1,
+          "metrics": 0,
           "structure": 1,
           "toolbar": 0,
         },
