@@ -48,6 +48,7 @@ export function StructureView() {
   return (
     <Box
       data-structure
+      aria-hidden
       onMouseOver={onMouseOver}
       onMouseLeave={onMouseLeave}
       sx={[
