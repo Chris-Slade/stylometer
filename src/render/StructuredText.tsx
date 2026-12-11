@@ -1,11 +1,11 @@
-import { createElement, Fragment, memo, useMemo, type ReactNode } from 'react';
+import { createElement, memo, useMemo, type ReactNode } from 'react';
 
 import type { DocModel, DocParagraph } from '#/document/model';
 
 import { paragraphNodes, type RenderNode } from './nodes';
 
 /**
- * Paragraphs per wrapper span. Without wrappers React inserts every new paragraph as a sibling
+ * Paragraphs per wrapper. Without wrappers React inserts every new paragraph as a sibling
  * of the others, and finding each insertion point scans the pending siblings, which is quadratic.
  */
 const CHUNK_SIZE = 100;
@@ -27,14 +27,27 @@ function sameParagraph(a: DocParagraph, b: DocParagraph): boolean {
 }
 
 const Paragraph = memo(
-  function Paragraph({ paragraph }: { paragraph: DocParagraph }) {
+  function Paragraph({
+    paragraph,
+    endsDocument,
+  }: {
+    paragraph: DocParagraph;
+    endsDocument: boolean;
+  }) {
     const elements = useMemo(
       () => toElements(paragraphNodes(paragraph)),
       [paragraph],
     );
-    return <span data-p={paragraph.index}>{elements}</span>;
+    return (
+      <div data-p={paragraph.index}>
+        {elements}
+        {endsDocument ? null : '\n'}
+      </div>
+    );
   },
-  (previous, next) => sameParagraph(previous.paragraph, next.paragraph),
+  (previous, next) =>
+    previous.endsDocument === next.endsDocument &&
+    sameParagraph(previous.paragraph, next.paragraph),
 );
 
 const Chunk = memo(
@@ -47,15 +60,16 @@ const Chunk = memo(
   }) {
     const last = paragraphs.length - 1;
     return (
-      <span>
+      <div>
         {paragraphs.map((paragraph, i) => (
           // A paragraph whose parse arrives is replaced whole rather than diffed span by span.
-          <Fragment key={`${paragraph.index}:${paragraph.parse ? 'p' : 'u'}`}>
-            <Paragraph paragraph={paragraph} />
-            {endsDocument && i === last ? null : '\n'}
-          </Fragment>
+          <Paragraph
+            key={`${paragraph.index}:${paragraph.parse ? 'p' : 'u'}`}
+            paragraph={paragraph}
+            endsDocument={endsDocument && i === last}
+          />
         ))}
-      </span>
+      </div>
     );
   },
   (previous, next) =>
@@ -67,9 +81,12 @@ const Chunk = memo(
 );
 
 /**
- * Renders the document as inline spans that reproduce the source text exactly, so that any two
+ * Renders the document as spans that reproduce the source text exactly, so that any two
  * containers with identical typography and width wrap it identically. Styling is applied by the
  * container through the `data-*` attributes on each span.
+ *
+ * Each paragraph is its own block, ending in its newline, so that the browser lays out and
+ * resolves text direction for an edited paragraph without revisiting the rest of the document.
  */
 export const StructuredText = memo(function StructuredText({
   doc,

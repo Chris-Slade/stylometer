@@ -10,13 +10,14 @@ import { StructuredText } from './StructuredText';
 /** Markup is pinned on a leading excerpt; happy-dom cannot hold a novel's worth of spans. */
 const EXCERPT_LINES = 1500;
 
-/** Markup with attribute-less wrapper spans removed, since they carry no styling hooks. */
+/** Markup with attribute-less wrappers removed, since they carry no styling hooks. */
 function significantMarkup(doc: DocModel): string {
   const { container, unmount } = render(<StructuredText doc={doc} />);
   const copy = container.cloneNode(true) as HTMLElement;
   unmount();
-  for (const span of [...copy.querySelectorAll('span')].reverse())
-    if (span.attributes.length === 0) span.replaceWith(...span.childNodes);
+  for (const element of [...copy.querySelectorAll('div, span')].reverse())
+    if (element.attributes.length === 0)
+      element.replaceWith(...element.childNodes);
   copy.normalize();
   return copy.innerHTML;
 }
