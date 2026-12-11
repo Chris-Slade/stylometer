@@ -7,25 +7,41 @@ export interface Span {
   end: number;
 }
 
-/** Keys of tokens overlapping any span, plus keys of tokens whose preceding gap lies inside a span. */
+/**
+ * Keys of tokens overlapping any span, plus keys of tokens whose preceding gap lies inside a span.
+ * A token belongs to the earliest-listed span it overlaps; its gap is highlighted when the
+ * previous token belongs to the same span.
+ */
 export function highlightedKeys(doc: DocModel, spans: readonly Span[]) {
   const tokens: string[] = [];
   const gaps: string[] = [];
   if (spans.length === 0) return { tokens, gaps };
 
+  const order = spans
+    .map((_, i) => i)
+    .sort((a, b) => spans[a].start - spans[b].start);
+  let next = 0;
+  let active: number[] = [];
+
   for (const paragraph of doc.paragraphs) {
-    const relevant = spans.filter(
-      (s) => s.start < paragraph.end && s.end > paragraph.start,
-    );
-    if (relevant.length === 0) continue;
+    active = active.filter((i) => spans[i].end > paragraph.start);
+    if (
+      active.length === 0 &&
+      (next >= order.length || spans[order[next]].start >= paragraph.end)
+    )
+      continue;
     paragraph.parse?.sentences.forEach((sentence, s) => {
-      let previousSpan: Span | undefined;
+      let previousSpan = -1;
       sentence.tokens.forEach((token, t) => {
         const start = paragraph.start + token.start;
         const end = paragraph.start + token.end;
-        const span = relevant.find((r) => start < r.end && end > r.start);
-        if (!span) {
-          previousSpan = undefined;
+        while (next < order.length && spans[order[next]].start < end)
+          active.push(order[next++]);
+        let span = -1;
+        for (const i of active)
+          if (spans[i].end > start && (span < 0 || i < span)) span = i;
+        if (span < 0) {
+          previousSpan = -1;
           return;
         }
         const key = tokenKey(paragraph.index, s, t);
