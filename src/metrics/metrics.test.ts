@@ -60,10 +60,9 @@ describe('selection scope', () => {
 
 describe('sentence stats', () => {
   it('summarizes sentence lengths', () => {
-    const { sentenceStats, sentenceLengths } = report(
+    const { sentenceStats } = report(
       'One two. One two three four. One two three four five six.',
     );
-    expect(sentenceLengths.map((l) => l.words)).toEqual([2, 4, 6]);
     expect(stat(sentenceStats, 'Average length').value).toBe('4');
     expect(stat(sentenceStats, 'Median length').value).toBe('4');
     expect(

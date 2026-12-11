@@ -20,7 +20,6 @@ import {
   type ReactNode,
 } from 'react';
 
-import { groupValues, type ValueGroup } from '#/metrics/grouping';
 import {
   computeMetrics,
   type DistributionItem,
@@ -36,29 +35,6 @@ import {
   MIN_MONOTONY_SPREAD,
   type DistributionValue,
 } from '#/state/settings';
-
-const REVEAL_ATTEMPTS = 10;
-
-/**
- * Scrolls a sentence of the structure view into view. A sentence far from the viewport is
- * plain text with no span of its own, so its paragraph is revealed first and the sentence once
- * its spans render.
- */
-export function revealSentence(key: string) {
-  const structure = document.querySelector('[data-structure]');
-  const sentence = () => structure?.querySelector(`[data-s="${key}"]`);
-  const reveal = (element: Element | null | undefined) =>
-    element?.scrollIntoView({ block: 'center', behavior: 'instant' });
-
-  if (sentence()) return reveal(sentence());
-  reveal(structure?.querySelector(`[data-p="${key.split('.')[0]}"]`));
-  let attempts = REVEAL_ATTEMPTS;
-  const retry = () => {
-    if (sentence()) reveal(sentence());
-    else if (--attempts > 0) requestAnimationFrame(retry);
-  };
-  requestAnimationFrame(retry);
-}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -301,8 +277,6 @@ function DistributionValueToggle() {
 }
 
 const CHART_HEIGHT = 140;
-const MAX_BARS = 200;
-const MIN_BAR_PITCH = 4;
 const TICK_LABEL_PITCH = 56;
 const CHART_MARGIN = { top: 4, right: 4, bottom: 0, left: 0 };
 const BAR_COLOR = 'var(--mui-palette-text-secondary)';
@@ -339,95 +313,6 @@ function spacedLabels(count: number, width: number) {
   const labels = Math.max(2, Math.floor(width / TICK_LABEL_PITCH));
   const step = Math.max(1, Math.ceil(count / labels));
   return (_: unknown, index: number) => index % step === 0;
-}
-
-function LengthBars({
-  width,
-  unit,
-  values,
-  onSelect,
-}: {
-  width: number;
-  unit: string;
-  values: number[];
-  onSelect?: (start: number, end: number) => void;
-}) {
-  const groups = useMemo(
-    () =>
-      groupValues(
-        values,
-        Math.min(MAX_BARS, Math.floor(width / MIN_BAR_PITCH)),
-      ),
-    [values, width],
-  );
-  const describe = (group: ValueGroup) =>
-    group.start === group.end
-      ? `${unit} ${group.start + 1}`
-      : `${unit}s ${group.start + 1}–${group.end + 1}`;
-  const byLabel = new Map(groups.map((group) => [group.start + 1, group]));
-
-  return (
-    <BarChart
-      width={width}
-      height={CHART_HEIGHT}
-      skipAnimation
-      hideLegend
-      margin={CHART_MARGIN}
-      series={[
-        {
-          data: groups.map((group) => group.value),
-          color: BAR_COLOR,
-          valueFormatter: (v, { dataIndex }) =>
-            groups[dataIndex]?.start === groups[dataIndex]?.end
-              ? `${v} words`
-              : `${v} words on average`,
-        },
-      ]}
-      xAxis={[
-        {
-          scaleType: 'band',
-          data: groups.map((group) => group.start + 1),
-          label: unit,
-          height: 40,
-          disableTicks: true,
-          categoryGapRatio: 0.25,
-          tickLabelInterval: spacedLabels(groups.length, width),
-          valueFormatter: (v: number, context) =>
-            context.location === 'tooltip'
-              ? describe(byLabel.get(v)!)
-              : String(v),
-        },
-      ]}
-      yAxis={[{ label: 'Words', width: 44, tickNumber: 3 }]}
-      onItemClick={(_, item) => {
-        const group = groups[item.dataIndex];
-        onSelect?.(group.start, group.end);
-      }}
-      sx={{
-        '& .MuiBarElement-root': { cursor: onSelect ? 'pointer' : 'default' },
-      }}
-    />
-  );
-}
-
-function LengthChart({
-  title,
-  ...bars
-}: {
-  title: string;
-  unit: string;
-  values: number[];
-  onSelect?: (start: number, end: number) => void;
-}) {
-  if (bars.values.length === 0) return null;
-  return (
-    <Box>
-      <Subheading>{title}</Subheading>
-      <ChartFrame>
-        {(width) => <LengthBars width={width} {...bars} />}
-      </ChartFrame>
-    </Box>
-  );
 }
 
 function Histogram({
@@ -499,26 +384,7 @@ const MetricsReportView = memo(function MetricsReportView({
   report: MetricsReport;
   monotonySpread: number;
 }) {
-  const toggleHighlight = useAppStore((state) => state.toggleHighlight);
   const updateSettings = useAppStore((state) => state.updateSettings);
-  const sentenceWords = useMemo(
-    () => report.sentenceLengths.map((l) => l.words),
-    [report],
-  );
-
-  const selectSentences = (start: number, end: number) => {
-    const sentences = report.sentenceLengths.slice(start, end + 1);
-    const [first] = sentences;
-    toggleHighlight(
-      sentences.length === 1
-        ? { id: `sentence:${first.key}`, spans: [first.span] }
-        : {
-            id: `sentences:${first.key}-${sentences.at(-1)!.key}`,
-            spans: sentences.map((sentence) => sentence.span),
-          },
-    );
-    revealSentence(first.key);
-  };
 
   return (
     <Box
@@ -542,17 +408,6 @@ const MetricsReportView = memo(function MetricsReportView({
         <MonotonyThreshold
           value={monotonySpread}
           onChange={(n) => updateSettings({ monotonySpread: n })}
-        />
-        <LengthChart
-          title="Words per sentence"
-          unit="Sentence"
-          values={sentenceWords}
-          onSelect={selectSentences}
-        />
-        <LengthChart
-          title="Words per paragraph"
-          unit="Paragraph"
-          values={report.paragraphLengths}
         />
         <Histogram
           title="Sentence length histogram"

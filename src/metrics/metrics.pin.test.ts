@@ -39,8 +39,6 @@ function summarize(report: MetricsReport) {
     partsOfSpeech: items(report.partsOfSpeech),
     sentenceHistogram: bins(report.sentenceHistogram),
     paragraphHistogram: bins(report.paragraphHistogram),
-    sentenceLengths: digest(report.sentenceLengths),
-    paragraphLengths: digest(report.paragraphLengths),
     all: digest(report),
   };
 }

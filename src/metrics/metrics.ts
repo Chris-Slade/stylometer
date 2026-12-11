@@ -60,7 +60,7 @@ export interface DistributionItem {
   highlight?: Highlight;
 }
 
-export interface SentenceLength {
+interface SentenceLength {
   key: string;
   words: number;
   span: Span;
@@ -76,8 +76,6 @@ export interface HistogramBin {
 export interface MetricsReport {
   basics: Stat[];
   sentenceStats: Stat[];
-  sentenceLengths: SentenceLength[];
-  paragraphLengths: number[];
   sentenceHistogram: HistogramBin[];
   paragraphHistogram: HistogramBin[];
   syntax: Stat[];
@@ -594,8 +592,6 @@ export function computeMetrics(
   return {
     basics,
     sentenceStats,
-    sentenceLengths,
-    paragraphLengths: paragraphLengths.map((p) => p.words),
     sentenceHistogram: histogram('histogram:sentence', sentenceLengths),
     paragraphHistogram: histogram('histogram:paragraph', paragraphLengths),
     syntax,
